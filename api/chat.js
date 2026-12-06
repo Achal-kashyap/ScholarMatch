@@ -91,7 +91,7 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ error: 'Too many requests. Please wait a minute before sending another message.' });
   }
 
-  const apiKey = process.env.AI_API_KEY;
+  const apiKey = (process.env.AI_API_KEY || process.env.OPENAI_API_KEY || '').trim();
   if (!apiKey || apiKey === 'PASTE_YOUR_API_KEY_HERE') {
     return res.status(503).json({
       error: 'AI service is not configured yet. Please set AI_API_KEY in your environment variables.'
