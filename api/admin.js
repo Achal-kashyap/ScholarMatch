@@ -49,6 +49,7 @@ module.exports = async function handler(req, res) {
         );
         return {
           id: u.id,
+          enrollmentNo: u.enrollmentNo || 'N/A',
           name: u.name,
           email: u.email,
           profile: u.profile || {},

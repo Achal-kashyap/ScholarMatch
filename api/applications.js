@@ -62,6 +62,7 @@ module.exports = async function handler(req, res) {
     const newApp = {
       id: 'app-' + Date.now(),
       studentId: user.id,
+      enrollmentNo: user.enrollmentNo || 'N/A',
       studentName: user.name,
       studentEmail: user.email,
       scholarshipId: String(body.scholarshipId),

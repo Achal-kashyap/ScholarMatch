@@ -23,6 +23,7 @@
         </div>
         <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
           <button type="button" class="admin-tab active" data-tab="overview">Overview</button>
+          <button type="button" class="admin-tab" data-tab="enrollment">By Enrollment No.</button>
           <button type="button" class="admin-tab" data-tab="applications">Applications</button>
           <button type="button" class="admin-tab" data-tab="students">Students</button>
         </nav>
@@ -44,6 +45,23 @@
             </div>
           </div>
           <div class="admin-stats-grid" id="admin-stats-grid"></div>
+        </section>
+
+        <!-- Enrollment No. Lookup Tab -->
+        <section id="tab-enrollment" class="admin-section" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Update by Enrollment No.</h1>
+              <p>Enter a student's Enrollment No. to view all their applied scholarships and update status or remarks.</p>
+            </div>
+          </div>
+
+          <div class="surface pad-md admin-filters">
+            <input type="text" id="adm-enr-input" class="input" placeholder="Enter Enrollment No. (e.g. SM2026001)" />
+            <button type="button" class="btn btn-primary" id="adm-enr-search-btn">Find Student</button>
+          </div>
+
+          <div id="adm-enr-result"></div>
         </section>
 
         <!-- Applications Tab -->

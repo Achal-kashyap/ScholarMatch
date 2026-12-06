@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
       this.classList.add('active');
       var target = this.getAttribute('data-tab');
       document.getElementById('tab-overview').hidden = target !== 'overview';
+      document.getElementById('tab-enrollment').hidden = target !== 'enrollment';
       document.getElementById('tab-applications').hidden = target !== 'applications';
       document.getElementById('tab-students').hidden = target !== 'students';
     });
@@ -36,6 +37,10 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('adm-app-status-filter').addEventListener('change', renderApplicationsTable);
   document.getElementById('adm-app-date-filter').addEventListener('change', renderApplicationsTable);
   document.getElementById('adm-stu-search').addEventListener('input', renderStudentsTable);
+  document.getElementById('adm-enr-search-btn').addEventListener('click', searchByEnrollment);
+  document.getElementById('adm-enr-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') searchByEnrollment();
+  });
   document.getElementById('adm-modal-close').addEventListener('click', closeModal);
 
   loadAllAdminData();
@@ -265,4 +270,91 @@ function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function searchByEnrollment() {
+  var q = document.getElementById('adm-enr-input').value.trim().toLowerCase();
+  var mount = document.getElementById('adm-enr-result');
+  if (!q) {
+    mount.innerHTML = '<div class="surface pad-md"><p>Please enter an Enrollment No.</p></div>';
+    return;
+  }
+
+  var stu = admStudents.find(function (s) {
+    return (s.enrollmentNo || '').toLowerCase() === q;
+  });
+
+  if (!stu) {
+    mount.innerHTML = '<div class="surface pad-md"><p>No student found with Enrollment No. <strong>' + escapeHtml(q.toUpperCase()) + '</strong>.</p></div>';
+    return;
+  }
+
+  var p = stu.profile || {};
+  var apps = stu.applications || [];
+  var statuses = [
+    'Submitted',
+    'Under Review',
+    'Documents Verification',
+    'Approved',
+    'Rejected',
+    'Additional Information Required'
+  ];
+
+  var html =
+    '<div class="surface pad-md" style="margin-bottom:16px;">' +
+      '<h3 style="margin:0 0 6px;">' + escapeHtml(stu.name) + ' (' + escapeHtml(stu.enrollmentNo) + ')</h3>' +
+      '<p style="margin:0;color:var(--text-muted);">' + escapeHtml(stu.email) + ' · ' + escapeHtml(p.course || '—') + ' · ' + escapeHtml(p.state || '—') + '</p>' +
+    '</div>';
+
+  if (apps.length === 0) {
+    html += '<div class="surface pad-md"><p>This student has not applied for any scholarships yet.</p></div>';
+    mount.innerHTML = html;
+    return;
+  }
+
+  html += '<div style="display:flex;flex-direction:column;gap:12px;">';
+  for (var i = 0; i < apps.length; i++) {
+    var a = apps[i];
+    var opts = statuses.map(function (st) {
+      return '<option value="' + st + '"' + (st === a.status ? ' selected' : '') + '>' + st + '</option>';
+    }).join('');
+
+    html +=
+      '<div class="surface pad-md">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">' +
+          '<strong>' + escapeHtml(a.scholarshipName) + '</strong>' +
+          '<span style="font-size:0.84rem;color:var(--text-muted);">Current: <strong>' + escapeHtml(a.status) + '</strong></span>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;">' +
+          '<select class="select enr-status-sel" data-app-id="' + escapeHtml(a.id) + '">' + opts + '</select>' +
+          '<input type="text" class="input enr-remarks-inp" data-app-id="' + escapeHtml(a.id) + '" value="' + escapeHtml(a.adminRemarks || '') + '" placeholder="Admin remarks…" />' +
+          '<button type="button" class="btn btn-primary btn-sm enr-save-btn" data-app-id="' + escapeHtml(a.id) + '">Update</button>' +
+        '</div>' +
+      '</div>';
+  }
+  html += '</div>';
+  mount.innerHTML = html;
+
+  var btns = mount.querySelectorAll('.enr-save-btn');
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].addEventListener('click', async function () {
+      var id = this.getAttribute('data-app-id');
+      var sel = mount.querySelector('.enr-status-sel[data-app-id="' + id + '"]');
+      var inp = mount.querySelector('.enr-remarks-inp[data-app-id="' + id + '"]');
+      this.disabled = true;
+      this.textContent = 'Saving…';
+      var res = await fetch('/api/applications', {
+        method: 'PATCH',
+        headers: admHeaders(),
+        body: JSON.stringify({ id: id, status: sel.value, adminRemarks: inp.value })
+      });
+      if (res.ok) {
+        await loadAllAdminData();
+        searchByEnrollment();
+      } else {
+        this.disabled = false;
+        this.textContent = 'Update';
+      }
+    });
+  }
 }

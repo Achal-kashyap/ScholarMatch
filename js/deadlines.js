@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
   Scholarly.loadAppData(function (data) {
     dlScholarships = data.scholarships || [];
     renderCalendar();
+    renderAllDeadlineLists();
   });
 
   document.getElementById('cal-prev').addEventListener('click', function () {
@@ -269,4 +270,59 @@ function positionTooltip(ev) {
 function hideTooltip() {
   var tip = document.getElementById('cal-tooltip');
   if (tip) tip.hidden = true;
+}
+
+function renderAllDeadlineLists() {
+  var upcomingMount = document.getElementById('dl-upcoming-list');
+  var expiredMount = document.getElementById('dl-expired-list');
+  var upCount = document.getElementById('dl-upcoming-count');
+  var expCount = document.getElementById('dl-expired-count');
+  if (!upcomingMount || !expiredMount) return;
+
+  var upcoming = [];
+  var expired = [];
+
+  for (var i = 0; i < dlScholarships.length; i++) {
+    var sch = dlScholarships[i];
+    if (!sch.deadline) continue;
+    var days = Scholarly.getDaysRemaining(sch.deadline);
+    if (days >= 0) {
+      upcoming.push({ sch: sch, days: days });
+    } else {
+      expired.push({ sch: sch, days: days });
+    }
+  }
+
+  upcoming.sort(function (a, b) { return a.days - b.days; });
+  expired.sort(function (a, b) { return b.days - a.days; });
+
+  if (upCount) upCount.textContent = String(upcoming.length);
+  if (expCount) expCount.textContent = String(expired.length);
+
+  renderDeadlineCards(upcomingMount, upcoming.map(function (x) { return x.sch; }), 'No upcoming deadlines.');
+  renderDeadlineCards(expiredMount, expired.map(function (x) { return x.sch; }), 'No expired deadlines.');
+}
+
+function renderDeadlineCards(mount, items, emptyText) {
+  mount.innerHTML = '';
+  if (items.length === 0) {
+    var p = document.createElement('p');
+    p.className = 'cal-sch-desc';
+    p.textContent = emptyText;
+    mount.appendChild(p);
+    return;
+  }
+  for (var i = 0; i < items.length; i++) {
+    var sch = items[i];
+    var st = getDeadlineStatus(sch.deadline);
+    var card = document.createElement('div');
+    card.className = 'cal-sch-item';
+    card.innerHTML =
+      '<div class="cal-sch-top">' +
+        '<a class="cal-sch-name" href="scholarship-details.html?id=' + encodeURIComponent(sch.id) + '">' + sch.name.replace(' (Sample)', '') + '</a>' +
+        '<span class="cal-badge is-' + st.key + '">' + st.icon + ' ' + st.label + '</span>' +
+      '</div>' +
+      '<div class="cal-sch-meta">' + (sch.provider || sch.type || 'Scholarship') + ' · Due ' + Scholarly.formatDate(sch.deadline) + '</div>';
+    mount.appendChild(card);
+  }
 }

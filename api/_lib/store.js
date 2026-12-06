@@ -106,6 +106,7 @@ function seedInitialDb() {
     users: [
       {
         id: 'stu-1',
+        enrollmentNo: 'SM2026001',
         name: 'Aarav Sharma',
         email: 'aarav@student.in',
         passwordHash: hashPassword('Student@123'),
@@ -125,6 +126,7 @@ function seedInitialDb() {
       {
         id: 'app-1001',
         studentId: 'stu-1',
+        enrollmentNo: 'SM2026001',
         studentName: 'Aarav Sharma',
         studentEmail: 'aarav@student.in',
         scholarshipId: 'nsp-post-matric',
