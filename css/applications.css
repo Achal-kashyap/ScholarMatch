@@ -1,158 +1,123 @@
 /* ==========================================================================
-   Scholarly — Application Tracker Styles (applications.css)
+   ScholarMatch — Student Application Tracker Styles (applications.css)
    ========================================================================== */
 
-.app-add-bar {
+.app-cards-list {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.app-add-bar .select {
-  min-width: 240px;
-  max-width: 320px;
-  min-height: 40px;
-  padding: 8px 12px;
-  font-size: 0.875rem;
-}
-
-.app-counts-strip {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.ac-box {
-  background-color: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(228, 235, 230, 0.94);
+.app-ro-card {
+  padding: 20px;
   border-radius: 14px;
-  padding: 14px 16px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.94) inset, 0 8px 22px -8px rgba(21, 26, 24, 0.08), 0 2px 5px rgba(21, 26, 24, 0.03);
+  transition: box-shadow 0.16s ease, transform 0.16s ease;
 }
 
-.ac-box span {
-  display: block;
-  font-size: 0.725rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.app-ro-card:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
 }
 
-.ac-box strong {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
+.app-ro-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.app-ro-title {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.app-ro-meta {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted, #64748b);
+}
+
+.app-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-primary);
+  transition: transform 0.15s ease;
 }
 
-.app-filter-row {
-  margin-bottom: 18px;
+.app-status-pill:hover {
+  transform: scale(1.03);
 }
 
-.app-table-card {
-  overflow: hidden;
+.app-status-pill.is-submitted { background: #e0f2fe; color: #0369a1; }
+.app-status-pill.is-review { background: #fef3c7; color: #b45309; }
+.app-status-pill.is-verify { background: #ede9fe; color: #6d28d9; }
+.app-status-pill.is-approved { background: #dcfce7; color: #15803d; }
+.app-status-pill.is-rejected { background: #fee2e2; color: #b91c1c; }
+.app-status-pill.is-action { background: #ffedd5; color: #c2410c; }
+
+.app-ro-remarks {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-left: 3px solid var(--primary, #2563eb);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: var(--text-secondary, #334155);
 }
 
-.app-table-scroll {
-  width: 100%;
-  overflow-x: auto;
+.app-timeline {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border, #e2e8f0);
 }
 
-.app-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 780px;
+.app-tl-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 10px;
 }
 
-.app-table th {
-  text-align: left;
-  font-family: var(--font-ui);
-  font-size: 0.78125rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  padding: 13px 18px;
-  background-color: var(--bg-soft);
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
+.app-tl-step {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 10px;
 }
 
-.app-table td {
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.85625rem;
-  vertical-align: middle;
+.app-tl-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary, #2563eb);
+  margin-top: 5px;
+  flex-shrink: 0;
 }
 
-.app-table tr:last-child td {
-  border-bottom: none;
+.app-tl-body {
+  flex: 1;
 }
 
-.at-title {
-  font-family: var(--font-ui);
-  font-weight: 600;
-  color: var(--text-primary);
-  display: block;
+.app-tl-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
 }
 
-.at-title:hover {
-  color: var(--success-text);
+.app-tl-row span {
+  color: var(--text-muted, #64748b);
+  font-size: 0.8rem;
 }
 
-.at-sub {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.at-status-select {
-  min-height: 36px;
-  padding: 6px 10px;
-  font-size: 0.8125rem;
-  font-family: var(--font-ui);
-  font-weight: 600;
-  min-width: 162px;
-}
-
-.at-note-input {
-  min-height: 36px;
-  padding: 6px 10px;
-  font-size: 0.8125rem;
-  min-width: 190px;
-}
-
-.at-remove {
-  font-family: var(--font-ui);
-  font-size: 0.78125rem;
-  font-weight: 600;
-  color: var(--error-text);
-  padding: 6px 8px;
-  border-radius: 6px;
-}
-
-.at-remove:hover {
-  background-color: var(--error-bg);
-}
-
-@media (max-width: 1020px) {
-  .app-counts-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .app-counts-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .app-add-bar {
-    width: 100%;
-  }
-  .app-add-bar .select {
-    min-width: 0;
-    flex: 1;
-  }
+.app-tl-body p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary, #475569);
 }

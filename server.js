@@ -24,6 +24,9 @@ if (fs.existsSync(envPath)) {
 }
 
 const chatHandler = require('./api/chat.js');
+const authHandler = require('./api/auth.js');
+const applicationsHandler = require('./api/applications.js');
+const adminHandler = require('./api/admin.js');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -39,10 +42,17 @@ const MIME_TYPES = {
 
 const PORT = process.env.PORT || 3000;
 
+const API_ROUTES = {
+  '/api/chat': chatHandler,
+  '/api/auth': authHandler,
+  '/api/applications': applicationsHandler,
+  '/api/admin': adminHandler
+};
+
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
-  if (urlPath === '/api/chat') {
+  if (API_ROUTES[urlPath]) {
     let rawBody = '';
     req.on('data', (chunk) => {
       rawBody += chunk;
@@ -61,14 +71,23 @@ const server = http.createServer(async (req, res) => {
         json(obj) {
           res.writeHead(this.statusCode, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify(obj));
+        },
+        end() {
+          res.writeHead(this.statusCode);
+          res.end();
         }
       };
-      await chatHandler(req, expressRes);
+      await API_ROUTES[urlPath](req, expressRes);
     });
     return;
   }
 
-  let filePath = path.join(__dirname, urlPath === '/' ? 'index.html' : urlPath);
+  let mappedPath = urlPath;
+  if (urlPath === '/admin' || urlPath === '/admin/') {
+    mappedPath = '/pages/admin/admin-login.html';
+  }
+
+  let filePath = path.join(__dirname, mappedPath === '/' ? 'index.html' : mappedPath);
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain' });
     res.end('404 Not Found');

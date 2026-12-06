@@ -1,18 +1,26 @@
 /* ==========================================================================
-   Scholarly — Application Tracker Script (applications.js)
+   ScholarMatch — Student Application Tracker (applications.js)
+   Read-only status view. Students CANNOT edit statuses or admin remarks.
    ========================================================================== */
 
-var STATUS_LIST = ['Preparing', 'Ready to Apply', 'Submitted', 'Under Verification', 'Approved', 'Rejected'];
+var STATUS_LIST = [
+  'Submitted',
+  'Under Review',
+  'Documents Verification',
+  'Approved',
+  'Rejected',
+  'Additional Information Required'
+];
 var trackerCatalog = [];
+var trackerApps = [];
 var trackerFilter = 'all';
 
 document.addEventListener('DOMContentLoaded', function () {
   Scholarly.renderWorkspaceSidebar('applications');
 
   Scholarly.loadAppData(function (data) {
-    trackerCatalog = data.scholarships;
-    populateAddDropdown();
-    renderTracker();
+    trackerCatalog = data.scholarships || [];
+    fetchApplications();
   });
 
   var tabs = document.querySelectorAll('#app-filter-tabs button');
@@ -25,41 +33,77 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  document.getElementById('app-add-btn').addEventListener('click', function () {
-    var sel = document.getElementById('app-add-select');
-    if (!sel.value) return;
-    var apps = Scholarly.getApplications();
-    for (var i = 0; i < apps.length; i++) {
-      if (apps[i].scholarshipId === sel.value) {
-        Scholarly.showToast('Already tracked.');
-        return;
-      }
-    }
-    apps.unshift({
-      scholarshipId: sel.value,
-      status: 'Preparing',
-      updatedAt: new Date().toISOString().slice(0, 10),
-      note: ''
-    });
-    Scholarly.saveApplications(apps);
-    populateAddDropdown();
-    renderTracker();
-    Scholarly.showToast('Added to application tracker.');
-  });
+  document.getElementById('app-add-btn').addEventListener('click', submitApplication);
 });
+
+function getAuthHeaders() {
+  var session = typeof getSession === 'function' ? getSession() : null;
+  var headers = { 'Content-Type': 'application/json' };
+  if (session && session.token) {
+    headers['Authorization'] = 'Bearer ' + session.token;
+  }
+  return headers;
+}
+
+async function fetchApplications() {
+  try {
+    var res = await fetch('/api/applications', {
+      method: 'GET',
+      headers: getAuthHeaders()
+    });
+    if (res.ok) {
+      var data = await res.json();
+      trackerApps = data.applications || [];
+    } else {
+      trackerApps = [];
+    }
+  } catch {
+    trackerApps = [];
+  }
+  populateAddDropdown();
+  renderTracker();
+}
+
+async function submitApplication() {
+  var sel = document.getElementById('app-add-select');
+  if (!sel || !sel.value) return;
+
+  var sch = Scholarly.findScholarshipById(trackerCatalog, sel.value);
+  if (!sch) return;
+
+  try {
+    var res = await fetch('/api/applications', {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({
+        scholarshipId: sch.id,
+        scholarshipName: sch.name.replace(' (Sample)', '')
+      })
+    });
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok) {
+      Scholarly.showToast(data.error || 'Could not submit application.');
+      return;
+    }
+    Scholarly.showToast('Application submitted.');
+    await fetchApplications();
+  } catch {
+    Scholarly.showToast('Network error submitting application.');
+  }
+}
 
 function populateAddDropdown() {
   var sel = document.getElementById('app-add-select');
-  var apps = Scholarly.getApplications();
+  if (!sel) return;
   var trackedMap = {};
-  for (var a = 0; a < apps.length; a++) {
-    trackedMap[apps[a].scholarshipId] = true;
+  for (var a = 0; a < trackerApps.length; a++) {
+    trackedMap[trackerApps[a].scholarshipId] = true;
   }
 
   sel.innerHTML = '';
   var def = document.createElement('option');
   def.value = '';
-  def.textContent = 'Add scholarship to tracker…';
+  def.textContent = 'Select scholarship to apply…';
   sel.appendChild(def);
 
   for (var i = 0; i < trackerCatalog.length; i++) {
@@ -71,18 +115,31 @@ function populateAddDropdown() {
   }
 }
 
-function renderTracker() {
-  var apps = Scholarly.getApplications();
-  var countsMount = document.getElementById('app-counts-strip');
-  var card = document.getElementById('app-table-card');
-  var empty = document.getElementById('app-empty');
-  var tbody = document.getElementById('app-table-body');
+function statusClass(st) {
+  if (st === 'Approved') return 'is-approved';
+  if (st === 'Rejected') return 'is-rejected';
+  if (st === 'Additional Information Required') return 'is-action';
+  if (st === 'Documents Verification') return 'is-verify';
+  if (st === 'Under Review') return 'is-review';
+  return 'is-submitted';
+}
 
-  // Counts
+function formatDateTime(iso) {
+  if (!iso) return '—';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function renderTracker() {
+  var countsMount = document.getElementById('app-counts-strip');
+  var listMount = document.getElementById('app-cards-list');
+  var empty = document.getElementById('app-empty');
+
   var countMap = {};
   for (var s = 0; s < STATUS_LIST.length; s++) countMap[STATUS_LIST[s]] = 0;
-  for (var i = 0; i < apps.length; i++) {
-    if (countMap[apps[i].status] !== undefined) countMap[apps[i].status]++;
+  for (var i = 0; i < trackerApps.length; i++) {
+    if (countMap[trackerApps[i].status] !== undefined) countMap[trackerApps[i].status]++;
   }
 
   countsMount.innerHTML = '';
@@ -95,135 +152,78 @@ function renderTracker() {
     var num = document.createElement('strong');
     num.className = 'num';
     num.textContent = String(countMap[st]);
-    if (st === 'Approved') num.style.color = 'var(--success-text)';
-    else if (st === 'Rejected') num.style.color = 'var(--error-text)';
-    else if (st === 'Under Verification') num.style.color = 'var(--warning-text)';
     box.appendChild(sp);
     box.appendChild(num);
     countsMount.appendChild(box);
   }
 
-  var visible = [];
-  for (var v = 0; v < apps.length; v++) {
-    if (trackerFilter === 'all' || apps[v].status === trackerFilter) {
-      visible.push(apps[v]);
-    }
-  }
+  var filtered = trackerApps.filter(function (a) {
+    return trackerFilter === 'all' || a.status === trackerFilter;
+  });
 
-  if (visible.length === 0) {
-    card.hidden = true;
+  listMount.innerHTML = '';
+  if (filtered.length === 0) {
     empty.hidden = false;
     return;
   }
-
-  card.hidden = false;
   empty.hidden = true;
-  tbody.innerHTML = '';
 
-  for (var r = 0; r < visible.length; r++) {
-    var appItem = visible[r];
-    var sch = Scholarly.findScholarshipById(trackerCatalog, appItem.scholarshipId);
-    if (!sch) continue;
+  for (var idx = 0; idx < filtered.length; idx++) {
+    var app = filtered[idx];
+    var card = document.createElement('article');
+    card.className = 'surface app-ro-card';
 
-    var tr = document.createElement('tr');
+    var header = document.createElement('div');
+    header.className = 'app-ro-head';
 
-    var tdName = document.createElement('td');
-    var link = document.createElement('a');
-    link.href = 'scholarship-details.html?id=' + encodeURIComponent(sch.id);
-    link.className = 'at-title';
-    link.textContent = sch.name.replace(' (Sample)', '');
-    var sub = document.createElement('span');
-    sub.className = 'at-sub';
-    sub.textContent = sch.type + ' · ' + sch.amountLabel;
-    tdName.appendChild(link);
-    tdName.appendChild(sub);
+    var titleWrap = document.createElement('div');
+    var title = document.createElement('h3');
+    title.className = 'app-ro-title';
+    title.textContent = app.scholarshipName;
+    var meta = document.createElement('p');
+    meta.className = 'app-ro-meta';
+    meta.textContent = 'Submitted: ' + formatDateTime(app.submittedAt) + ' · Last updated: ' + formatDateTime(app.updatedAt);
+    titleWrap.appendChild(title);
+    titleWrap.appendChild(meta);
 
-    var tdDead = document.createElement('td');
-    tdDead.className = 'num';
-    tdDead.textContent = Scholarly.formatDate(sch.deadline);
+    var badge = document.createElement('span');
+    badge.className = 'app-status-pill ' + statusClass(app.status);
+    badge.textContent = app.status;
 
-    var tdStatus = document.createElement('td');
-    var stSel = document.createElement('select');
-    stSel.className = 'select at-status-select';
-    stSel.setAttribute('aria-label', 'Application status for ' + sch.name);
-    for (var o = 0; o < STATUS_LIST.length; o++) {
-      var opt = document.createElement('option');
-      opt.value = STATUS_LIST[o];
-      opt.textContent = STATUS_LIST[o];
-      if (STATUS_LIST[o] === appItem.status) opt.selected = true;
-      stSel.appendChild(opt);
+    header.appendChild(titleWrap);
+    header.appendChild(badge);
+    card.appendChild(header);
+
+    if (app.adminRemarks) {
+      var rem = document.createElement('div');
+      rem.className = 'app-ro-remarks';
+      rem.innerHTML = '<strong>Admin Remarks:</strong> ' + app.adminRemarks.replace(/</g, '&lt;');
+      card.appendChild(rem);
     }
-    (function (schId) {
-      stSel.addEventListener('change', function () {
-        var list = Scholarly.getApplications();
-        for (var idx = 0; idx < list.length; idx++) {
-          if (list[idx].scholarshipId === schId) {
-            list[idx].status = this.value;
-            list[idx].updatedAt = new Date().toISOString().slice(0, 10);
-            break;
-          }
-        }
-        Scholarly.saveApplications(list);
-        renderTracker();
-        Scholarly.showToast('Updated status to ' + this.value + '.');
-      });
-    })(appItem.scholarshipId);
-    tdStatus.appendChild(stSel);
 
-    var tdNote = document.createElement('td');
-    var noteInput = document.createElement('input');
-    noteInput.type = 'text';
-    noteInput.className = 'input at-note-input';
-    noteInput.placeholder = 'Add personal reminder…';
-    noteInput.value = appItem.note || '';
-    (function (schId) {
-      noteInput.addEventListener('change', function () {
-        var list = Scholarly.getApplications();
-        for (var idx = 0; idx < list.length; idx++) {
-          if (list[idx].scholarshipId === schId) {
-            list[idx].note = this.value.trim();
-            list[idx].updatedAt = new Date().toISOString().slice(0, 10);
-            break;
-          }
-        }
-        Scholarly.saveApplications(list);
-        Scholarly.showToast('Note saved locally.');
-      });
-    })(appItem.scholarshipId);
-    tdNote.appendChild(noteInput);
+    if (Array.isArray(app.history) && app.history.length > 0) {
+      var tl = document.createElement('div');
+      tl.className = 'app-timeline';
+      var tlTitle = document.createElement('div');
+      tlTitle.className = 'app-tl-title';
+      tlTitle.textContent = 'Application Progress Timeline';
+      tl.appendChild(tlTitle);
 
-    var tdUpd = document.createElement('td');
-    tdUpd.className = 'num';
-    tdUpd.style.color = 'var(--text-muted)';
-    tdUpd.style.whiteSpace = 'nowrap';
-    tdUpd.textContent = Scholarly.formatDate(appItem.updatedAt);
+      for (var h = 0; h < app.history.length; h++) {
+        var item = app.history[h];
+        var step = document.createElement('div');
+        step.className = 'app-tl-step';
+        step.innerHTML =
+          '<span class="app-tl-dot"></span>' +
+          '<div class="app-tl-body">' +
+            '<div class="app-tl-row"><strong>' + item.status.replace(/</g, '&lt;') + '</strong><span>' + formatDateTime(item.timestamp) + '</span></div>' +
+            (item.remarks ? '<p>' + item.remarks.replace(/</g, '&lt;') + '</p>' : '') +
+          '</div>';
+        tl.appendChild(step);
+      }
+      card.appendChild(tl);
+    }
 
-    var tdRm = document.createElement('td');
-    var rmBtn = document.createElement('button');
-    rmBtn.type = 'button';
-    rmBtn.className = 'at-remove';
-    rmBtn.textContent = 'Remove';
-    (function (schId) {
-      rmBtn.addEventListener('click', function () {
-        var list = Scholarly.getApplications();
-        var next = [];
-        for (var idx = 0; idx < list.length; idx++) {
-          if (list[idx].scholarshipId !== schId) next.push(list[idx]);
-        }
-        Scholarly.saveApplications(next);
-        populateAddDropdown();
-        renderTracker();
-        Scholarly.showToast('Removed from tracker.');
-      });
-    })(appItem.scholarshipId);
-    tdRm.appendChild(rmBtn);
-
-    tr.appendChild(tdName);
-    tr.appendChild(tdDead);
-    tr.appendChild(tdStatus);
-    tr.appendChild(tdNote);
-    tr.appendChild(tdUpd);
-    tr.appendChild(tdRm);
-    tbody.appendChild(tr);
+    listMount.appendChild(card);
   }
 }

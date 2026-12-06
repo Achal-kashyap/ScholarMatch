@@ -1,11 +1,15 @@
 /* ==========================================================================
-   Scholarly — Deadline Calendar Script (deadlines.js)
+   ScholarMatch — Interactive Deadline Calendar (deadlines.js)
    ========================================================================== */
 
 var dlScholarships = [];
 var viewYear = 2026;
-var viewMonth = 11; // December (0-indexed)
-var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var viewMonth = 11;
+var selectedDateKey = null;
+var MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+];
 
 document.addEventListener('DOMContentLoaded', function () {
   Scholarly.renderWorkspaceSidebar('deadlines');
@@ -14,12 +18,9 @@ document.addEventListener('DOMContentLoaded', function () {
   viewYear = now.getFullYear();
   viewMonth = now.getMonth();
 
-  loadReminderForm();
-
   Scholarly.loadAppData(function (data) {
-    dlScholarships = data.scholarships;
+    dlScholarships = data.scholarships || [];
     renderCalendar();
-    renderDeadlineLists();
   });
 
   document.getElementById('cal-prev').addEventListener('click', function () {
@@ -28,6 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
       viewMonth = 11;
       viewYear--;
     }
+    selectedDateKey = null;
     renderCalendar();
   });
 
@@ -37,41 +39,53 @@ document.addEventListener('DOMContentLoaded', function () {
       viewMonth = 0;
       viewYear++;
     }
+    selectedDateKey = null;
     renderCalendar();
   });
 
-  document.getElementById('rem-save-btn').addEventListener('click', function () {
-    var prefs = {
-      daysBefore: parseInt(document.getElementById('rem-days').value, 10),
-      browserBanner: document.getElementById('rem-banner').checked,
-      weeklySummary: document.getElementById('rem-weekly').checked,
-      readinessAlerts: document.getElementById('rem-ready').checked
-    };
-    Scholarly.saveReminders(prefs);
+  document.getElementById('cal-today-btn').addEventListener('click', function () {
+    var t = new Date();
+    viewYear = t.getFullYear();
+    viewMonth = t.getMonth();
+    selectedDateKey = null;
     renderCalendar();
-    renderDeadlineLists();
-    Scholarly.showToast('Reminder preferences saved locally.');
   });
 });
-
-function loadReminderForm() {
-  var prefs = Scholarly.getReminders();
-  document.getElementById('rem-days').value = String(prefs.daysBefore || 14);
-  document.getElementById('rem-banner').checked = !!prefs.browserBanner;
-  document.getElementById('rem-weekly').checked = !!prefs.weeklySummary;
-  document.getElementById('rem-ready').checked = !!prefs.readinessAlerts;
-}
 
 function pad2(n) {
   return n < 10 ? '0' + n : String(n);
 }
 
+function getDeadlineStatus(deadlineStr) {
+  var days = Scholarly.getDaysRemaining(deadlineStr);
+  if (days > 7) {
+    return { key: 'upcoming', label: 'Upcoming', icon: '✓', days: days };
+  }
+  if (days >= 1) {
+    return { key: 'approaching', label: 'Approaching', icon: '!', days: days };
+  }
+  if (days === 0) {
+    return { key: 'due', label: 'Due today', icon: '●', days: 0 };
+  }
+  return { key: 'due', label: 'Expired', icon: '●', days: days };
+}
+
+function getWorstStatus(items) {
+  var hasDue = false;
+  var hasApproaching = false;
+  for (var i = 0; i < items.length; i++) {
+    var st = getDeadlineStatus(items[i].deadline);
+    if (st.key === 'due') hasDue = true;
+    else if (st.key === 'approaching') hasApproaching = true;
+  }
+  if (hasDue) return { key: 'due', icon: '●' };
+  if (hasApproaching) return { key: 'approaching', icon: '!' };
+  return { key: 'upcoming', icon: '✓' };
+}
+
 function renderCalendar() {
   var label = document.getElementById('cal-month-label');
   var grid = document.getElementById('cal-days');
-  var prefs = Scholarly.getReminders();
-  var alertWindow = prefs.daysBefore || 14;
-
   label.textContent = MONTHS[viewMonth] + ' ' + viewYear;
   grid.innerHTML = '';
 
@@ -86,7 +100,7 @@ function renderCalendar() {
 
   for (var i = 0; i < dlScholarships.length; i++) {
     var sch = dlScholarships[i];
-    if (sch.deadline.indexOf(prefix) === 0) {
+    if (sch.deadline && sch.deadline.indexOf(prefix) === 0) {
       if (!monthEvents[sch.deadline]) monthEvents[sch.deadline] = [];
       monthEvents[sch.deadline].push(sch);
       allMonthItems.push(sch);
@@ -99,27 +113,47 @@ function renderCalendar() {
     grid.appendChild(empty);
   }
 
-  for (var day = 1; day <= daysInMonth; day++) {
-    var dateKey = viewYear + '-' + pad2(viewMonth + 1) + '-' + pad2(day);
-    var cell = document.createElement('button');
-    cell.type = 'button';
+  for (var d = 1; d <= daysInMonth; d++) {
+    var dateKey = prefix + pad2(d);
+    var items = monthEvents[dateKey] || [];
+
+    var cell = document.createElement('div');
     cell.className = 'cal-cell';
-    cell.textContent = String(day);
-
     if (dateKey === todayKey) cell.classList.add('is-today');
+    if (dateKey === selectedDateKey) cell.classList.add('is-selected');
 
-    if (monthEvents[dateKey]) {
-      cell.classList.add('has-deadline');
-      var daysRem = Scholarly.getDaysRemaining(dateKey);
-      if (daysRem < 0) cell.classList.add('is-expired');
-      else if (prefs.browserBanner && daysRem <= alertWindow) cell.classList.add('is-urgent');
+    var num = document.createElement('span');
+    num.className = 'cal-day-num';
+    num.textContent = String(d);
+    cell.appendChild(num);
 
-      (function (dk, btnEl) {
-        btnEl.addEventListener('click', function () {
-          var prev = grid.querySelectorAll('.is-selected');
-          for (var p = 0; p < prev.length; p++) prev[p].classList.remove('is-selected');
-          btnEl.classList.add('is-selected');
-          showSelectedEvents('Deadlines on ' + Scholarly.formatDate(dk), monthEvents[dk]);
+    if (items.length > 0) {
+      var worst = getWorstStatus(items);
+      var badge = document.createElement('span');
+      badge.className = 'cal-badge is-' + worst.key;
+      badge.textContent = worst.icon + ' ' + items.length + (items.length === 1 ? ' due' : ' due');
+      cell.appendChild(badge);
+
+      (function (dk, list, el) {
+        el.addEventListener('mouseenter', function (ev) {
+          showTooltip(ev, list);
+        });
+        el.addEventListener('mousemove', function (ev) {
+          positionTooltip(ev);
+        });
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', function () {
+          selectedDateKey = dk;
+          renderCalendar();
+          renderSelectedPanel(Scholarly.formatDate(dk), list);
+        });
+      })(dateKey, items, cell);
+    } else {
+      (function (dk, el) {
+        el.addEventListener('click', function () {
+          selectedDateKey = dk;
+          renderCalendar();
+          renderSelectedPanel(Scholarly.formatDate(dk), []);
         });
       })(dateKey, cell);
     }
@@ -127,120 +161,112 @@ function renderCalendar() {
     grid.appendChild(cell);
   }
 
-  allMonthItems.sort(function (a, b) {
-    return a.deadline.localeCompare(b.deadline);
-  });
-  showSelectedEvents('Deadlines in ' + MONTHS[viewMonth] + ' ' + viewYear, allMonthItems);
+  if (selectedDateKey && selectedDateKey.indexOf(prefix) === 0) {
+    renderSelectedPanel(Scholarly.formatDate(selectedDateKey), monthEvents[selectedDateKey] || []);
+  } else {
+    renderSelectedPanel(MONTHS[viewMonth] + ' Deadlines', allMonthItems);
+  }
 }
 
-function showSelectedEvents(title, items) {
+function renderSelectedPanel(title, items) {
   var titleEl = document.getElementById('cal-sel-title');
+  var countEl = document.getElementById('cal-sel-count');
   var listEl = document.getElementById('cal-sel-list');
+
   titleEl.textContent = title;
+  countEl.textContent = String(items.length);
   listEl.innerHTML = '';
 
-  if (!items || items.length === 0) {
-    var p = document.createElement('p');
-    p.style.fontSize = '0.825rem';
-    p.style.color = 'var(--text-muted)';
-    p.textContent = 'No sample scholarship deadlines scheduled for this month. Use arrows to browse adjacent months.';
-    listEl.appendChild(p);
+  if (items.length === 0) {
+    var empty = document.createElement('p');
+    empty.className = 'cal-sch-desc';
+    empty.textContent = 'No scholarship deadlines on this date.';
+    listEl.appendChild(empty);
     return;
   }
 
   for (var i = 0; i < items.length; i++) {
     var sch = items[i];
-    var a = document.createElement('a');
-    a.href = 'scholarship-details.html?id=' + encodeURIComponent(sch.id);
-    a.className = 'cal-event-link';
+    var st = getDeadlineStatus(sch.deadline);
 
-    var strong = document.createElement('strong');
-    strong.textContent = sch.name.replace(' (Sample)', '');
-    var span = document.createElement('span');
-    span.className = 'num';
-    span.textContent = Scholarly.formatDate(sch.deadline) + ' · ' + Scholarly.getDeadlineLabel(sch.deadline);
+    var card = document.createElement('div');
+    card.className = 'cal-sch-item';
 
-    a.appendChild(strong);
-    a.appendChild(span);
-    listEl.appendChild(a);
+    var top = document.createElement('div');
+    top.className = 'cal-sch-top';
+
+    var link = document.createElement('a');
+    link.className = 'cal-sch-name';
+    link.href = 'scholarship-details.html?id=' + encodeURIComponent(sch.id);
+    link.textContent = sch.name.replace(' (Sample)', '');
+
+    var badge = document.createElement('span');
+    badge.className = 'cal-badge is-' + st.key;
+    badge.textContent = st.icon + ' ' + st.label;
+
+    top.appendChild(link);
+    top.appendChild(badge);
+
+    var meta = document.createElement('div');
+    meta.className = 'cal-sch-meta';
+    meta.textContent = (sch.provider || sch.type || 'Scholarship') + ' · Due ' + Scholarly.formatDate(sch.deadline);
+
+    var desc = document.createElement('p');
+    desc.className = 'cal-sch-desc';
+    desc.textContent = sch.summary || sch.description || 'Check official portal for full eligibility and submission details.';
+
+    card.appendChild(top);
+    card.appendChild(meta);
+    card.appendChild(desc);
+    listEl.appendChild(card);
   }
 }
 
-function renderDeadlineLists() {
-  var upMount = document.getElementById('dl-upcoming-list');
-  var expMount = document.getElementById('dl-expired-list');
-  var prefs = Scholarly.getReminders();
-  var alertWindow = prefs.daysBefore || 14;
+function showTooltip(ev, items) {
+  var tip = document.getElementById('cal-tooltip');
+  if (!tip) return;
+  tip.innerHTML = '';
 
-  var upcoming = [];
-  var expired = [];
+  for (var i = 0; i < items.length; i++) {
+    var sch = items[i];
+    var st = getDeadlineStatus(sch.deadline);
 
-  for (var i = 0; i < dlScholarships.length; i++) {
-    var sch = dlScholarships[i];
-    var days = Scholarly.getDaysRemaining(sch.deadline);
-    if (days >= 0) upcoming.push({ sch: sch, days: days });
-    else expired.push({ sch: sch, days: days });
+    var wrap = document.createElement('div');
+    wrap.className = 'cal-tip-item';
+
+    var title = document.createElement('div');
+    title.className = 'cal-tip-title';
+    title.textContent = sch.name.replace(' (Sample)', '');
+
+    var meta = document.createElement('div');
+    meta.className = 'cal-tip-meta';
+    meta.textContent = (sch.provider || sch.type || 'Provider') + ' · ' + Scholarly.formatDate(sch.deadline) + ' · ' + st.label;
+
+    var desc = document.createElement('div');
+    desc.textContent = (sch.summary || sch.description || '').slice(0, 120);
+
+    wrap.appendChild(title);
+    wrap.appendChild(meta);
+    if (desc.textContent) wrap.appendChild(desc);
+    tip.appendChild(wrap);
   }
 
-  upcoming.sort(function (a, b) { return a.days - b.days; });
-  expired.sort(function (a, b) { return b.days - a.days; });
-
-  document.getElementById('dl-up-count').textContent = upcoming.length + ' open';
-  document.getElementById('dl-exp-count').textContent = expired.length + ' closed';
-
-  upMount.innerHTML = '';
-  for (var u = 0; u < upcoming.length; u++) {
-    upMount.appendChild(buildDeadlineRow(upcoming[u].sch, upcoming[u].days, alertWindow));
-  }
-
-  expMount.innerHTML = '';
-  if (expired.length === 0) {
-    var emptyP = document.createElement('p');
-    emptyP.style.fontSize = '0.875rem';
-    emptyP.textContent = 'No expired opportunities in the sample list.';
-    expMount.appendChild(emptyP);
-  } else {
-    for (var x = 0; x < expired.length; x++) {
-      expMount.appendChild(buildDeadlineRow(expired[x].sch, expired[x].days, alertWindow));
-    }
-  }
+  tip.hidden = false;
+  positionTooltip(ev);
 }
 
-function buildDeadlineRow(sch, days, alertWindow) {
-  var row = document.createElement('div');
-  row.className = 'dl-row';
+function positionTooltip(ev) {
+  var tip = document.getElementById('cal-tooltip');
+  if (!tip || tip.hidden) return;
+  var x = ev.clientX + 14;
+  var y = ev.clientY + 14;
+  if (x + 330 > window.innerWidth) x = ev.clientX - 330;
+  if (y + 180 > window.innerHeight) y = ev.clientY - 180;
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = Math.max(8, y) + 'px';
+}
 
-  var info = document.createElement('div');
-  var title = document.createElement('a');
-  title.href = 'scholarship-details.html?id=' + encodeURIComponent(sch.id);
-  title.className = 'dl-row-title';
-  title.textContent = sch.name.replace(' (Sample)', '');
-  var sub = document.createElement('span');
-  sub.className = 'dl-row-sub';
-  sub.textContent = sch.type + ' · ' + sch.amountLabel;
-  info.appendChild(title);
-  info.appendChild(sub);
-
-  var dt = document.createElement('span');
-  dt.className = 'dl-date num';
-  dt.textContent = Scholarly.formatDate(sch.deadline);
-
-  var rem = document.createElement('span');
-  rem.className = 'dl-days num';
-  if (days < 0) rem.style.color = 'var(--error-text)';
-  else if (days <= alertWindow) rem.style.color = 'var(--warning-text)';
-  else rem.style.color = 'var(--success-text)';
-  rem.textContent = Scholarly.getDeadlineLabel(sch.deadline);
-
-  var link = document.createElement('a');
-  link.href = 'readiness.html?id=' + encodeURIComponent(sch.id);
-  link.className = 'btn btn-secondary btn-sm';
-  link.textContent = days < 0 ? 'View Details' : 'Check Readiness';
-  if (days < 0) link.href = 'scholarship-details.html?id=' + encodeURIComponent(sch.id);
-
-  row.appendChild(info);
-  row.appendChild(dt);
-  row.appendChild(rem);
-  row.appendChild(link);
-  return row;
+function hideTooltip() {
+  var tip = document.getElementById('cal-tooltip');
+  if (tip) tip.hidden = true;
 }

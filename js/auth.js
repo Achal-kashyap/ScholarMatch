@@ -48,9 +48,11 @@ function getSession() {
 function saveSession(user) {
   var expiresAt = Date.now() + SF_SESSION_HOURS * 60 * 60 * 1000;
   var session = {
+    id: user.id || null,
     name: user.name,
     email: user.email,
     role: user.role,
+    token: user.token || null,
     expiresAt: expiresAt
   };
   localStorage.setItem(SF_SESSION_KEY, JSON.stringify(session));

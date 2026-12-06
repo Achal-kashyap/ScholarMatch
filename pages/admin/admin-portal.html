@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portal — ScholarMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/common.css" />
+    <link rel="stylesheet" href="../../css/admin-portal.css" />
+    <script>var ROOT = "../../";</script>
+    <script src="../../js/auth.js"></script>
+    <script>requireRole("admin");</script>
+    <script src="../../js/admin-portal.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div class="admin-brand">
+          <span class="section-kicker">ScholarMatch</span>
+          <strong>Admin Portal</strong>
+        </div>
+        <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab active" data-tab="overview">Overview</button>
+          <button type="button" class="admin-tab" data-tab="applications">Applications</button>
+          <button type="button" class="admin-tab" data-tab="students">Students</button>
+        </nav>
+        <div class="admin-user-actions">
+          <span id="admin-user-name" class="admin-user-label">Admin</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="admin-logout-btn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-portal-main">
+      <div class="container">
+        <!-- Overview Tab -->
+        <section id="tab-overview" class="admin-section">
+          <div class="page-header">
+            <div>
+              <h1>Admin Dashboard</h1>
+              <p>Live overview of registered students and scholarship applications.</p>
+            </div>
+          </div>
+          <div class="admin-stats-grid" id="admin-stats-grid"></div>
+        </section>
+
+        <!-- Applications Tab -->
+        <section id="tab-applications" class="admin-section" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Application Management</h1>
+              <p>Review student applications, update official statuses, and record administrative remarks.</p>
+            </div>
+          </div>
+
+          <div class="surface pad-md admin-filters">
+            <input type="search" id="adm-app-search" class="input" placeholder="Search by student or scholarship name…" />
+            <select id="adm-app-status-filter" class="select">
+              <option value="all">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Documents Verification">Documents Verification</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Additional Information Required">Additional Information Required</option>
+            </select>
+            <input type="date" id="adm-app-date-filter" class="input" aria-label="Filter by submission date" />
+          </div>
+
+          <div class="surface admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Scholarship</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                  <th>Last Updated</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adm-apps-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Students Tab -->
+        <section id="tab-students" class="admin-section" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Registered Students</h1>
+              <p>View student profiles and their scholarship application statuses.</p>
+            </div>
+          </div>
+
+          <div class="surface pad-md admin-filters">
+            <input type="search" id="adm-stu-search" class="input" placeholder="Search students by name, email, course, or state…" />
+          </div>
+
+          <div class="surface admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Course &amp; State</th>
+                  <th>Applications</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adm-students-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Application Detail & Status Update Modal -->
+    <div class="admin-modal-backdrop" id="adm-app-modal" hidden>
+      <div class="surface admin-modal" role="dialog" aria-modal="true" aria-labelledby="adm-modal-title">
+        <div class="admin-modal-head">
+          <h2 id="adm-modal-title">Application Details</h2>
+          <button type="button" class="btn-icon" id="adm-modal-close" aria-label="Close">✕</button>
+        </div>
+        <div id="adm-modal-body" class="admin-modal-body"></div>
+      </div>
+    </div>
+  </body>
+</html>

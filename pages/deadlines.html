@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Deadline Calendar — Scholarly</title>
+    <title>Deadline Calendar — ScholarMatch</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,6 @@
     <script src="../js/auth.js"></script>
     <script>requireRole("student");</script>
     <script src="../data/scholarships.js" defer></script>
-    <script src="../data/documents.js" defer></script>
     <script src="../js/common.js" defer></script>
     <script src="../js/notify.js" defer></script>
     <script src="../js/deadlines.js" defer></script>
@@ -44,16 +43,23 @@
           <div class="page-header">
             <div>
               <h1>Deadline Calendar</h1>
-              <p>Track closing dates across upcoming and expired sample opportunities.</p>
+              <p>Track scholarship closing dates. Hover any highlighted date for details or click to inspect.</p>
             </div>
           </div>
 
-          <div class="dl-grid">
-            <!-- Left: Interactive Calendar + Day Detail -->
-            <section class="surface pad-md cal-card">
+          <div class="cal-legend" aria-label="Deadline status legend">
+            <span class="leg-item"><span class="leg-dot is-upcoming" aria-hidden="true">✓</span> Upcoming (&gt; 7 days)</span>
+            <span class="leg-item"><span class="leg-dot is-approaching" aria-hidden="true">!</span> Approaching (1–7 days)</span>
+            <span class="leg-item"><span class="leg-dot is-due" aria-hidden="true">●</span> Due today / Expired</span>
+            <span class="leg-item"><span class="leg-dot is-none" aria-hidden="true">–</span> No deadline</span>
+          </div>
+
+          <div class="dl-layout">
+            <section class="surface cal-card" aria-label="Scholarship deadline calendar">
               <div class="cal-head">
                 <h2 id="cal-month-label">December 2026</h2>
                 <div class="cal-nav">
+                  <button type="button" class="btn btn-secondary btn-sm" id="cal-today-btn">Today</button>
                   <button type="button" class="btn-icon" id="cal-prev" aria-label="Previous month">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
                   </button>
@@ -67,64 +73,18 @@
                 <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
               </div>
               <div class="cal-days" id="cal-days"></div>
-
-              <div class="cal-selected" id="cal-selected-box">
-                <span class="cal-sel-title" id="cal-sel-title">Deadlines in this month</span>
-                <div id="cal-sel-list"></div>
-              </div>
             </section>
 
-            <!-- Right: Reminder Preferences -->
-            <aside class="surface pad-md rem-card">
-              <h3>Reminder preferences</h3>
-              <p class="rem-sub">Saved locally in your browser (demo preference state).</p>
-
-              <div class="field rem-field">
-                <label for="rem-days">Alert window before deadline</label>
-                <select id="rem-days" class="select">
-                  <option value="7">7 days before</option>
-                  <option value="14">14 days before</option>
-                  <option value="21">21 days before</option>
-                  <option value="30">30 days before</option>
-                </select>
+            <aside class="surface pad-md cal-detail-panel" id="cal-detail-panel" aria-live="polite">
+              <div class="cal-detail-head">
+                <h3 id="cal-sel-title">Month Deadlines</h3>
+                <span class="cal-sel-count" id="cal-sel-count">0</span>
               </div>
-
-              <div class="rem-toggles">
-                <label class="rem-check">
-                  <input type="checkbox" id="rem-banner" />
-                  <span>Highlight urgent deadlines inside calendar</span>
-                </label>
-                <label class="rem-check">
-                  <input type="checkbox" id="rem-weekly" />
-                  <span>Weekly local summary reminder (UI demo)</span>
-                </label>
-                <label class="rem-check">
-                  <input type="checkbox" id="rem-ready" />
-                  <span>Remind when documents remain incomplete</span>
-                </label>
-              </div>
-
-              <button type="button" class="btn btn-primary btn-sm rem-save" id="rem-save-btn">Save Preferences</button>
+              <div class="cal-sel-list" id="cal-sel-list"></div>
             </aside>
           </div>
 
-          <!-- Upcoming List -->
-          <section class="surface pad-md dl-section">
-            <div class="dl-sec-head">
-              <h2>Upcoming deadlines</h2>
-              <span class="num dl-sec-cnt" id="dl-up-count">0 open</span>
-            </div>
-            <div class="dl-rows" id="dl-upcoming-list"></div>
-          </section>
-
-          <!-- Expired List -->
-          <section class="surface pad-md dl-section">
-            <div class="dl-sec-head">
-              <h2>Expired opportunities</h2>
-              <span class="num dl-sec-cnt" id="dl-exp-count">0 closed</span>
-            </div>
-            <div class="dl-rows" id="dl-expired-list"></div>
-          </section>
+          <div class="cal-tooltip" id="cal-tooltip" role="tooltip" hidden></div>
         </main>
       </div>
     </div>

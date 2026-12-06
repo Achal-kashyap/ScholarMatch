@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Application Tracker — Scholarly</title>
+    <title>Application Tracker — ScholarMatch</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,6 @@
     <script src="../js/auth.js"></script>
     <script>requireRole("student");</script>
     <script src="../data/scholarships.js" defer></script>
-    <script src="../data/documents.js" defer></script>
     <script src="../js/common.js" defer></script>
     <script src="../js/notify.js" defer></script>
     <script src="../js/applications.js" defer></script>
@@ -36,7 +35,7 @@
             </nav>
           </div>
           <div class="topbar-right">
-            <a href="dashboard.html" class="btn btn-secondary btn-sm">See Dashboard Chart</a>
+            <a href="dashboard.html" class="btn btn-secondary btn-sm">Dashboard</a>
           </div>
         </header>
 
@@ -44,11 +43,11 @@
           <div class="page-header">
             <div>
               <h1>Application Tracker</h1>
-              <p>Update statuses manually. Syncs with your Dashboard.</p>
+              <p>View your submitted scholarship applications, official status updates, and admin remarks.</p>
             </div>
             <div class="app-add-bar">
-              <select id="app-add-select" class="select" aria-label="Add scholarship to tracker"></select>
-              <button type="button" class="btn btn-primary btn-sm" id="app-add-btn">Track</button>
+              <select id="app-add-select" class="select" aria-label="Select scholarship to apply"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="app-add-btn">Submit Application</button>
             </div>
           </div>
 
@@ -57,40 +56,23 @@
           <div class="app-filter-row">
             <div class="segmented" id="app-filter-tabs" role="tablist" aria-label="Filter applications by status">
               <button type="button" class="active" data-st="all">All</button>
-              <button type="button" data-st="Preparing">Preparing</button>
-              <button type="button" data-st="Ready to Apply">Ready to Apply</button>
               <button type="button" data-st="Submitted">Submitted</button>
-              <button type="button" data-st="Under Verification">Under Verification</button>
+              <button type="button" data-st="Under Review">Under Review</button>
+              <button type="button" data-st="Documents Verification">Documents Verification</button>
               <button type="button" data-st="Approved">Approved</button>
               <button type="button" data-st="Rejected">Rejected</button>
+              <button type="button" data-st="Additional Information Required">Additional Info</button>
             </div>
           </div>
 
-          <section class="surface app-table-card" id="app-table-card">
-            <div class="app-table-scroll">
-              <table class="app-table">
-                <thead>
-                  <tr>
-                    <th>Scholarship</th>
-                    <th>Deadline</th>
-                    <th>Status</th>
-                    <th>Personal note</th>
-                    <th>Updated</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody id="app-table-body"></tbody>
-              </table>
-            </div>
-          </section>
+          <section class="app-cards-list" id="app-cards-list"></section>
 
           <div class="empty-state" id="app-empty" hidden>
-            <h3>No tracked applications in this status.</h3>
-            <p>Add a scholarship from the selector above or switch filter tabs.</p>
+            <h3>No applications found in this status.</h3>
+            <p>Submit a new scholarship application above or switch filter tabs.</p>
           </div>
         </main>
       </div>
     </div>
   </body>
 </html>
-<!-- . -->
