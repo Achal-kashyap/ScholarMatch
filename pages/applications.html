@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application Tracker — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/applications.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/applications.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Application Tracker</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="dashboard.html" class="btn btn-secondary btn-sm">See Dashboard Chart</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Application Tracker</h1>
+              <p>Update statuses manually. Syncs with your Dashboard.</p>
+            </div>
+            <div class="app-add-bar">
+              <select id="app-add-select" class="select" aria-label="Add scholarship to tracker"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="app-add-btn">Track</button>
+            </div>
+          </div>
+
+          <section class="app-counts-strip" id="app-counts-strip"></section>
+
+          <div class="app-filter-row">
+            <div class="segmented" id="app-filter-tabs" role="tablist" aria-label="Filter applications by status">
+              <button type="button" class="active" data-st="all">All</button>
+              <button type="button" data-st="Preparing">Preparing</button>
+              <button type="button" data-st="Ready to Apply">Ready to Apply</button>
+              <button type="button" data-st="Submitted">Submitted</button>
+              <button type="button" data-st="Under Verification">Under Verification</button>
+              <button type="button" data-st="Approved">Approved</button>
+              <button type="button" data-st="Rejected">Rejected</button>
+            </div>
+          </div>
+
+          <section class="surface app-table-card" id="app-table-card">
+            <div class="app-table-scroll">
+              <table class="app-table">
+                <thead>
+                  <tr>
+                    <th>Scholarship</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Personal note</th>
+                    <th>Updated</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="app-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="empty-state" id="app-empty" hidden>
+            <h3>No tracked applications in this status.</h3>
+            <p>Add a scholarship from the selector above or switch filter tabs.</p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
+<!-- . -->

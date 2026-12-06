@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Scholarly — Why You Match Styles (why-you-match.css)
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.wym-select-wrap {
+  min-width: 280px;
+  max-width: 380px;
+}
+
+.wym-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.wym-summary-left h2 {
+  font-size: 1.3125rem;
+  margin-top: 6px;
+}
+
+.wym-status-row {
+  margin-top: 12px;
+}
+
+.wym-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, auto));
+  gap: 22px;
+  padding: 14px 22px;
+  background-color: var(--bg-soft);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.wym-counts strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+ 
+.wym-counts span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.wym-table-card {
+  overflow: hidden;
+}
+
+.wym-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.wym-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.wym-table th {
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 14px 20px;
+  background-color: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.wym-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+
+.wym-table tr:last-child td {
+  border-bottom: none;
+}
+
+.wym-table td.col-cond {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.wym-table td.col-yours {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wym-table td.col-note {
+  font-size: 0.8125rem;
+  max-width: 34ch;
+}
+
+.wym-foot-bar {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wym-foot-bar p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+.wym-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .wym-select-wrap {
+    width: 100%;
+    max-width: none;
+  }
+  .wym-counts {
+    width: 100%;
+    gap: 10px;
+    padding: 12px;
+  }
+}

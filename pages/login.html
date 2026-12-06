@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — ScholarMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/login.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script src="../data/demo-users.js"></script>
+    <script>redirectIfLoggedIn();</script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/login.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-layout">
+      <aside class="auth-visual">
+        <a href="../index.html" class="brand-link">
+          <img src="../assets/logos/scholarly-mark.svg" alt="ScholarMatch logo" />
+          <span>ScholarMatch</span>
+        </a>
+        <div class="auth-visual-copy">
+          <h1>Welcome back to your workspace.</h1>
+          <p>Review matching scholarships, verify missing certificates, and stay ahead of upcoming deadlines.</p>
+          <ul class="auth-points">
+            <li>Transparent condition-by-condition eligibility</li>
+            <li>Scheme-specific document and DBT readiness checks</li>
+            <li>Local browser storage with no sensitive ID fields</li>
+          </ul>
+        </div>
+        <div class="auth-visual-foot">
+          <a href="../index.html">← Back to home</a>
+        </div>
+      </aside>
+
+      <section class="auth-form-side" aria-labelledby="login-heading">
+        <div class="auth-card">
+          <div class="auth-mobile-brand">
+            <a href="../index.html" class="brand-link">
+              <img src="../assets/logos/scholarly-mark.svg" alt="ScholarMatch logo" />
+              <span>ScholarMatch</span>
+            </a>
+          </div>
+
+          <h2 id="login-heading">Log in</h2>
+          <p class="auth-sub">Choose your role to sign in to the local ScholarMatch demonstration.</p>
+
+          <div class="auth-banner" id="login-auth-msg" role="alert" hidden></div>
+
+          <div class="role-tabs" role="tablist" aria-label="Login role">
+            <button type="button" class="role-tab active" id="tab-student" role="tab" aria-selected="true" data-role="student">Student</button>
+            <button type="button" class="role-tab" id="tab-admin" role="tab" aria-selected="false" data-role="admin">Admin</button>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" class="input" placeholder="student@scholarmatch.demo" autocomplete="email" required />
+              <span class="field-error" id="login-err-email"></span>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="login-password">Password</label>
+                <a href="forgot-password.html" class="inline-link">Forgot password?</a>
+              </div>
+              <div class="password-wrap">
+                <input type="password" id="login-password" class="input" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="toggle-pw" id="toggle-login-pw" aria-label="Show password">Show</button>
+              </div>
+              <span class="field-error" id="login-err-pw"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit" id="login-submit-btn">Log in</button>
+            <button type="button" class="btn btn-secondary auth-submit" id="fill-demo-login">Continue with Sample Student</button>
+            <button type="button" class="btn btn-secondary auth-submit" id="fill-demo-admin" hidden>Continue with Sample Admin</button>
+          </form>
+
+          <p class="auth-switch" id="login-signup-switch">
+            New to ScholarMatch? <a href="signup.html">Create an account</a>
+          </p>
+
+          <div class="demo-box" aria-label="Demo accounts">
+            <div class="demo-box-head">
+              <strong>Demo accounts</strong>
+              <span>Demo only, not real accounts</span>
+            </div>
+            <div class="demo-row">
+              <div class="demo-row-info">
+                <strong>Student (Ravi Patel)</strong>
+                <span>student@scholarmatch.demo / Student@123</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="demo-fill-student">Fill in</button>
+            </div>
+            <div class="demo-row">
+              <div class="demo-row-info">
+                <strong>Admin (Admin Demo)</strong>
+                <span>admin@scholarmatch.demo / Admin@123</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="demo-fill-admin">Fill in</button>
+            </div>
+          </div>
+
+          <p class="auth-honesty">
+            Demo login: accounts are checked in your browser only. This is not real security. Do not enter real passwords.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

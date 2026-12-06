@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Profile — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/profile.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/profile.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Student Profile</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="matches.html" class="btn btn-secondary btn-sm">View Matches</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Student Profile</h1>
+              <p>Enter only the information needed to check scholarship rules. Saved locally in your browser.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="load-sample-profile">Restore Sample Profile</button>
+          </div>
+
+          <div class="profile-layout">
+            <div class="surface pad-lg profile-wizard">
+              <!-- Stepper Bar -->
+              <div class="wizard-steps" role="tablist" aria-label="Profile steps">
+                <button type="button" class="wizard-step active" data-step="1" role="tab" aria-selected="true">
+                  <span class="step-idx num">01</span>
+                  <span>Personal</span>
+                </button>
+                <button type="button" class="wizard-step" data-step="2" role="tab" aria-selected="false">
+                  <span class="step-idx num">02</span>
+                  <span>Academic</span>
+                </button>
+                <button type="button" class="wizard-step" data-step="3" role="tab" aria-selected="false">
+                  <span class="step-idx num">03</span>
+                  <span>Financial</span>
+                </button>
+              </div>
+
+              <form id="profile-form" novalidate>
+                <!-- Step 1: Personal -->
+                <div class="step-panel active" id="step-panel-1">
+                  <div class="panel-intro">
+                    <h2>Personal details</h2>
+                    <p>Basic details used for domicile and scheme-specific checks.</p>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field span-2">
+                      <label for="pf-name">Full name</label>
+                      <input type="text" id="pf-name" class="input" placeholder="e.g. Aarav Mehta" required />
+                    </div>
+                    <div class="field">
+                      <label for="pf-state">State / domicile</label>
+                      <select id="pf-state" class="select">
+                        <option value="">Select state</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Other">Other State / UT</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="pf-gender">Gender (optional)</label>
+                      <select id="pf-gender" class="select">
+                        <option value="Prefer not to say">Prefer not to say</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Non-binary">Non-binary</option>
+                      </select>
+                      <span class="field-hint">Used only when a scheme specifies a gender condition.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2: Academic -->
+                <div class="step-panel" id="step-panel-2">
+                  <div class="panel-intro">
+                    <h2>Academic information</h2>
+                    <p>Your current course, scores, and institution type.</p>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="pf-course">Course</label>
+                      <select id="pf-course" class="select">
+                        <option value="">Select course</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="B.E.">B.E.</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="BCA">BCA</option>
+                        <option value="B.Com">B.Com</option>
+                        <option value="B.A.">B.A.</option>
+                        <option value="MBBS">MBBS</option>
+                        <option value="Diploma">Diploma</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="pf-stream">Stream / branch</label>
+                      <input type="text" id="pf-stream" class="input" placeholder="e.g. Computer Science" />
+                    </div>
+                    <div class="field">
+                      <label for="pf-year">Current year / semester</label>
+                      <select id="pf-year" class="select">
+                        <option value="">Select year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="pf-college-type">College type</label>
+                      <select id="pf-college-type" class="select">
+                        <option value="">Select college type</option>
+                        <option value="Government">Government</option>
+                        <option value="Government-Aided">Government-Aided</option>
+                        <option value="Private Recognized">Private Recognized</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="pf-marks10">Class 10th marks (%)</label>
+                      <input type="number" id="pf-marks10" class="input num" min="0" max="100" step="0.1" placeholder="e.g. 88" />
+                    </div>
+                    <div class="field">
+                      <label for="pf-marks12">Class 12th marks (%)</label>
+                      <input type="number" id="pf-marks12" class="input num" min="0" max="100" step="0.1" placeholder="e.g. 86" />
+                    </div>
+                    <div class="field span-2">
+                      <label for="pf-college-name">College / institution name</label>
+                      <input type="text" id="pf-college-name" class="input" placeholder="e.g. Government College of Engineering, Pune" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3: Financial & Certificates -->
+                <div class="step-panel" id="step-panel-3">
+                  <div class="panel-intro">
+                    <h2>Financial &amp; certificate status</h2>
+                    <p>Only availability statuses—never enter Aadhaar, PAN, or bank account numbers.</p>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="pf-income">Annual family income (INR)</label>
+                      <input type="number" id="pf-income" class="input num" min="0" step="10000" placeholder="e.g. 420000" />
+                    </div>
+                    <div class="field">
+                      <label for="pf-category">Category</label>
+                      <select id="pf-category" class="select">
+                        <option value="">Select category</option>
+                        <option value="General">General</option>
+                        <option value="OBC">OBC</option>
+                        <option value="SC">SC</option>
+                        <option value="ST">ST</option>
+                        <option value="EWS">EWS</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="pf-cert-income">Income certificate availability</label>
+                      <select id="pf-cert-income" class="select">
+                        <option value="yes">Available &amp; valid</option>
+                        <option value="needs-check">Available — check validity / renewal</option>
+                        <option value="no">Not available yet</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="pf-cert-domicile">Domicile certificate availability</label>
+                      <select id="pf-cert-domicile" class="select">
+                        <option value="yes">Available</option>
+                        <option value="no">Not available yet</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="pf-cert-caste">Category certificate availability</label>
+                      <select id="pf-cert-caste" class="select">
+                        <option value="not-applicable">Not applicable</option>
+                        <option value="yes">Available</option>
+                        <option value="no">Not available yet</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="pf-cert-id">Government photo ID availability</label>
+                      <select id="pf-cert-id" class="select">
+                        <option value="yes">Available</option>
+                        <option value="no">Pending / mismatch</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step Controls -->
+                <div class="wizard-footer">
+                  <button type="button" class="btn btn-secondary" id="prev-step-btn" hidden>Previous</button>
+                  <div class="wizard-footer-right">
+                    <button type="button" class="btn btn-primary" id="next-step-btn">Continue</button>
+                    <button type="submit" class="btn btn-primary" id="save-profile-btn" hidden>Save Profile &amp; Match</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Live Profile Completion & Match Summary Side Panel -->
+            <aside class="profile-summary">
+              <div class="surface pad-md">
+                <h3>Profile completion</h3>
+                <div class="ps-percent-row">
+                  <strong class="num" id="ps-percent">0%</strong>
+                  <span class="num" id="ps-fields">0 / 14 fields</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="ps-bar" style="width: 0%"></div>
+                </div>
+
+                <div class="ps-divider"></div>
+
+                <h3>Live match preview</h3>
+                <p class="ps-sub">Evaluated instantly against the local sample dataset.</p>
+                <div class="ps-counts">
+                  <div class="ps-count-row">
+                    <span>Potential Match</span>
+                    <strong class="num status-match" id="ps-match-cnt">0</strong>
+                  </div>
+                  <div class="ps-count-row">
+                    <span>Needs Verification</span>
+                    <strong class="num status-verify" id="ps-verify-cnt">0</strong>
+                  </div>
+                  <div class="ps-count-row">
+                    <span>Not Eligible</span>
+                    <strong class="num status-ineligible" id="ps-fail-cnt">0</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="notice-bar">
+                <span>Saved locally in browser LocalStorage. Does not write back to JSON files or upload to a server.</span>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

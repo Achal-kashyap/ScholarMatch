@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scholarly — Scholarship Finder &amp; Readiness</title>
+    <meta name="description" content="Discover scholarships, check eligibility, and get ready to apply in one calm workspace." />
+    <meta property="og:title" content="Scholarly — Scholarship Finder &amp; Readiness" />
+    <meta property="og:description" content="Find matching scholarships and get ready to apply." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/home.css" />
+
+    <script>var ROOT = "";</script>
+    <script src="js/auth.js"></script>
+    <script src="data/scholarships.js" defer></script>
+    <script src="data/documents.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/notify.js" defer></script>
+    <script src="js/home.js" defer></script>
+  </head>
+  <body class="home-body">
+    <!-- Framed Luminous Hero with Scholarship Campus Photo + Frosted Blur -->
+    <div class="hero-frame-wrap">
+      <section class="hero-canvas" aria-label="Introduction">
+        <img
+          src="/src/assets/images/hero_scholarship_campus_1796364346821.jpg"
+          alt=""
+          aria-hidden="true"
+          class="hero-bg-photo"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <div class="hero-bg-scrim" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+        <!-- Floating Frosted Navbar (3-Zone Contract) -->
+        <header class="site-header hero-header-wrap">
+          <div class="container">
+            <div class="nav-bar hero-nav-glass">
+              <a href="index.html" class="brand-link">
+                <img src="assets/logos/scholarly-mark.svg" alt="Scholarly logo" />
+                <span>Scholarly</span>
+              </a>
+
+              <nav class="nav-links" aria-label="Primary">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="pages/explore.html" class="nav-link">Explore</a>
+                <a href="pages/how-it-works.html" class="nav-link">How It Works</a>
+                <a href="pages/about.html" class="nav-link">About</a>
+              </nav>
+
+              <div class="nav-actions">
+                <a href="pages/login.html" class="nav-text-action">Login</a>
+                <a href="pages/signup.html" class="btn btn-primary btn-sm">Join Now</a>
+              </div>
+
+              <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M4 7h16" />
+                  <path d="M4 12h16" />
+                  <path d="M4 17h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Minimal Two-Column Hero -->
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Every Opportunity. One Smarter Place.</h1>
+            <p class="hero-subtitle">
+              Discover scholarships, understand eligibility, and prepare to apply.
+            </p>
+            <div class="hero-cta-row">
+              <a href="pages/profile.html" class="btn btn-primary">Find My Scholarships</a>
+              <a href="pages/dashboard.html" class="btn btn-glass">Open Dashboard</a>
+            </div>
+          </div>
+
+          <!-- Frosted Glass Scholarship Opportunity Radar -->
+          <div class="hero-radar" aria-label="Scholarship radar preview">
+            <svg class="radar-lines" viewBox="0 0 540 440" fill="none" aria-hidden="true">
+              <path d="M135 92 Q215 110 242 162" stroke="#151A18" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="4 4" />
+              <path d="M412 126 Q350 155 318 188" stroke="#151A18" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="4 4" />
+              <path d="M148 345 Q215 322 248 286" stroke="#151A18" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="4 4" />
+            </svg>
+
+            <div class="radar-device">
+              <div class="radar-device-top">
+                <div class="radar-avatar" id="hero-profile-initials">AM</div>
+                <div class="radar-profile-text">
+                  <strong id="hero-profile-name">Aarav Mehta</strong>
+                  <span id="hero-profile-meta">B.Tech · Maharashtra</span>
+                </div>
+              </div>
+
+              <div class="radar-device-divider"></div>
+
+              <div class="radar-summary-row">
+                <div>
+                  <span class="radar-mini-label">Active matches</span>
+                  <strong class="radar-big-num num" id="hero-match-count">4</strong>
+                </div>
+                <div class="radar-ring-wrap">
+                  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(21,26,24,0.09)" stroke-width="5.5" />
+                    <circle id="hero-radar-arc" cx="32" cy="32" r="26" fill="none" stroke="#299C68" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="45" transform="rotate(-90 32 32)" />
+                  </svg>
+                  <span class="radar-ring-val num" id="hero-readiness-pct">72%</span>
+                </div>
+              </div>
+
+              <div class="radar-check-list">
+                <div class="radar-check-item">
+                  <span>12th marks</span>
+                  <strong class="num" id="hero-marks-val">86%</strong>
+                </div>
+                <div class="radar-check-item">
+                  <span>Income cert</span>
+                  <strong class="is-warn" id="hero-income-status">Check validity</strong>
+                </div>
+                <div class="radar-check-item">
+                  <span>Next deadline</span>
+                  <strong class="num" id="hero-next-deadline">19 Dec 2026</strong>
+                </div>
+              </div>
+
+              <a href="pages/dashboard.html" class="radar-device-btn">View Dashboard</a>
+            </div>
+
+            <a href="pages/scholarship-details.html?id=sch-campus-excellence-grant" class="float-card float-card-1">
+              <span class="float-card-kicker">Institutional</span>
+              <strong>Academic Excellence Waiver</strong>
+              <div class="float-card-foot">
+                <span class="num">₹40,000 / yr</span>
+                <span class="status-label status-match">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>Match</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="pages/scholarship-details.html?id=sch-verve-tech-fellows" class="float-card float-card-2">
+              <span class="float-card-kicker">Private</span>
+              <strong>Horizon Undergraduate</strong>
+              <div class="float-card-foot">
+                <span class="num">₹75,000 / yr</span>
+                <span class="float-deadline num">12 Feb 2027</span>
+              </div>
+            </a>
+
+            <a href="pages/scholarship-details.html?id=sch-state-post-matric-mh" class="float-card float-card-3">
+              <span class="float-card-kicker">Government</span>
+              <strong>Post-Matric Assistance</strong>
+              <div class="float-card-foot">
+                <span class="num">₹35,000 / yr</span>
+                <span class="status-label status-verify">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>
+                  <span>Verify</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <div class="mobile-drawer-panel">
+        <div class="mobile-drawer-head">
+          <a href="index.html" class="brand-link">
+            <img src="assets/logos/scholarly-mark.svg" alt="Scholarly logo" />
+            <span>Scholarly</span>
+          </a>
+          <button type="button" class="btn-icon" id="drawer-close" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <nav class="mobile-nav-list" aria-label="Mobile navigation">
+          <a href="index.html" class="active">Home</a>
+          <a href="pages/explore.html">Explore</a>
+          <a href="pages/how-it-works.html">How It Works</a>
+          <a href="pages/about.html">About</a>
+          <a href="pages/dashboard.html">Dashboard</a>
+          <a href="pages/contact.html">Contact</a>
+        </nav>
+        <div class="mobile-drawer-actions">
+          <a href="pages/login.html" class="btn btn-secondary">Login</a>
+          <a href="pages/signup.html" class="btn btn-primary">Join Now</a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- 1. How It Works -->
+      <section class="section how-section" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">How it works</span>
+              <h2 id="how-heading">Profile. Match. Prepare.</h2>
+            </div>
+            <a href="pages/how-it-works.html" class="text-link">
+              <span>Full guide</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="how-split reveal">
+            <div class="how-photo-card">
+              <img
+                src="/src/assets/images/campus_students_laptop_1796365052261.jpg"
+                alt="Students reviewing scholarship options together on a laptop"
+                referrerpolicy="no-referrer"
+                onerror="this.parentNode.style.display='none'"
+              />
+            </div>
+
+            <div class="steps-track">
+              <article class="step-item">
+                <span class="step-num num">01</span>
+                <div>
+                  <h3>Profile</h3>
+                  <p>Add your course, marks, state, and income once.</p>
+                </div>
+              </article>
+              <article class="step-item">
+                <span class="step-num num">02</span>
+                <div>
+                  <h3>Match</h3>
+                  <p>See every condition met, missing, or needing verification.</p>
+                </div>
+              </article>
+              <article class="step-item">
+                <span class="step-num num">03</span>
+                <div>
+                  <h3>Prepare</h3>
+                  <p>Check documents and banking rules before applying.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Featured Scholarships -->
+      <section class="section featured-section" aria-labelledby="featured-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">Featured</span>
+              <h2 id="featured-heading">Shortlisted opportunities.</h2>
+            </div>
+            <a href="pages/explore.html" class="text-link">
+              <span>Explore all</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="sch-grid reveal" id="featured-scholarships-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. Scholarship Readiness -->
+      <section class="section readiness-preview-section" aria-labelledby="readiness-heading">
+        <div class="container">
+          <div class="readiness-panel reveal">
+            <div class="readiness-glow" aria-hidden="true"></div>
+            <div class="readiness-copy">
+              <span class="section-kicker">Readiness</span>
+              <h2 id="readiness-heading">Know what is missing before you apply.</h2>
+              <p>Track documents, income certificate renewal, and DBT checks privately in your browser.</p>
+              <div class="readiness-actions">
+                <a href="pages/readiness.html" class="btn btn-primary">Readiness Center</a>
+                <a href="pages/ai-assistant.html" class="btn btn-glass">Ask AI Advisor</a>
+              </div>
+            </div>
+
+            <div class="readiness-widget" id="home-readiness-widget">
+              <div class="rw-head">
+                <div>
+                  <span class="rw-kicker">Active preview</span>
+                  <h3 id="rw-scheme-name">National Merit STEM Grant</h3>
+                </div>
+                <div class="rw-ring">
+                  <svg viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">
+                    <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(21,26,24,0.08)" stroke-width="7" />
+                    <circle id="rw-ring-arc" cx="44" cy="44" r="36" fill="none" stroke="#299C68" stroke-width="7" stroke-linecap="round" stroke-dasharray="226.19" stroke-dashoffset="70" transform="rotate(-90 44 44)" />
+                  </svg>
+                  <div class="rw-ring-text">
+                    <strong class="num" id="rw-ring-pct">0%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rw-status-row">
+                <span id="rw-overall-status"></span>
+                <span class="rw-steps-meta num" id="rw-steps-meta">0 / 0 checks</span>
+              </div>
+
+              <div class="rw-bars">
+                <div class="rw-bar-item">
+                  <div class="rw-bar-top">
+                    <span>Documents</span>
+                    <strong class="num" id="rw-docs-label">0 / 0</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="rw-docs-bar" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <div class="rw-bar-item">
+                  <div class="rw-bar-top">
+                    <span>Income certificate</span>
+                    <strong id="rw-income-label">Pending</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="rw-income-bar" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <div class="rw-bar-item">
+                  <div class="rw-bar-top">
+                    <span>Bank &amp; DBT</span>
+                    <strong class="num" id="rw-bank-label">0 / 2</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="rw-bank-bar" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <div class="rw-bar-item">
+                  <div class="rw-bar-top">
+                    <span>Identity match</span>
+                    <strong class="num" id="rw-id-label">0 / 2</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="rw-id-bar" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Final CTA with Graduation Still-Life Backdrop -->
+      <section class="section-tight cta-section" aria-labelledby="cta-heading">
+        <div class="container">
+          <div class="cta-banner reveal">
+            <img
+              src="/src/assets/images/readiness_study_backdrop_1796364346496.jpg"
+              alt=""
+              aria-hidden="true"
+              class="cta-bg-photo"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'"
+            />
+            <div class="cta-bg-scrim" aria-hidden="true"></div>
+            <div class="cta-content">
+              <h2 id="cta-heading">Start preparing with clarity.</h2>
+              <p>Build your profile once. Track every deadline.</p>
+              <div class="cta-actions">
+                <a href="pages/profile.html" class="btn btn-primary">Build Profile</a>
+                <a href="pages/dashboard.html" class="btn btn-glass">Open Dashboard</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Minimal Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <a href="index.html" class="brand-link">
+            <img src="assets/logos/scholarly-mark.svg" alt="Scholarly logo" />
+            <span>ScholarMatch</span>
+          </a>
+
+          <nav class="footer-links" aria-label="Footer">
+            <a href="pages/explore.html">Explore</a>
+            <a href="pages/how-it-works.html">How It Works</a>
+            <a href="pages/readiness.html">Readiness</a>
+            <a href="pages/dashboard.html">Dashboard</a>
+            <a href="pages/about.html">About</a>
+            <a href="pages/contact.html">Contact</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Scholarly · Sample dataset prototype</span>
+          <span>Readiness tracks preparation only and does not guarantee approval.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

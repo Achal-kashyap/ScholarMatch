@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Scholarly — Profile Settings Styles (settings.css)
+   ========================================================================== */
+
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 820px;
+}
+
+.ss-head {
+  margin-bottom: 20px;
+}
+
+.ss-head h2 {
+  font-size: 1.125rem;
+}
+
+.ss-head p {
+  font-size: 0.85625rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.ss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ss-grid .span-2 {
+  grid-column: span 2;
+}
+
+.ss-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ss-toggles {
+  display: flex;
+  flex-direction: column;
+}
+
+.ss-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.ss-toggle-row strong {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ss-toggle-row span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.ss-toggle-row input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--success);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ss-danger-bar {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .ss-grid {
+    grid-template-columns: 1fr;
+  }
+  .ss-grid .span-2 {
+    grid-column: span 1;
+  }
+}

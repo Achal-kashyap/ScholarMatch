@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/about.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/about.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header is-sticky">
+      <div class="container nav-bar">
+        <a href="../index.html" class="brand-link">
+          <img src="../assets/logos/scholarly-mark.svg" alt="Scholarly logo" />
+          <span>Scholarly</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="explore.html" class="nav-link">Explore</a>
+          <a href="how-it-works.html" class="nav-link">How It Works</a>
+          <a href="about.html" class="nav-link active">About</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="login.html" class="nav-text-action">Login</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Join Now</a>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <div class="mobile-drawer-panel">
+        <div class="mobile-drawer-head">
+          <a href="../index.html" class="brand-link"><img src="../assets/logos/scholarly-mark.svg" alt="Scholarly logo" /><span>Scholarly</span></a>
+          <button type="button" class="btn-icon" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+        </div>
+        <nav class="mobile-nav-list">
+          <a href="../index.html">Home</a>
+          <a href="explore.html">Explore Scholarships</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="about.html" class="active">About</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="mobile-drawer-actions">
+          <a href="login.html" class="btn btn-secondary">Login</a>
+          <a href="signup.html" class="btn btn-primary">Join Now</a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="about-hero">
+        <div class="container">
+          <div class="about-hero-box">
+            <span class="section-kicker">About Scholarly</span>
+            <h1>Built to replace scholarship guesswork with clarity.</h1>
+            <p class="lead-text">
+              Scholarly combines discovery, transparent eligibility explanation, and application readiness in a single calm workspace for students.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="about-split reveal">
+            <div class="about-col-label">The problem</div>
+            <div class="about-col-body about-problem-grid">
+              <div>
+                <h2>Finding a scholarship is only the first hurdle.</h2>
+                <p>
+                  Every scheme sets distinct rules on marks, income, domicile, and certificates. Scholarly replaces guesswork with transparent rule checks and simple checklists.
+                </p>
+              </div>
+              <div class="about-photo-frame">
+                <img
+                  src="/src/assets/images/campus_students_laptop_1796365052261.jpg"
+                  alt="Students reviewing scholarship details together"
+                  referrerpolicy="no-referrer"
+                  onerror="this.parentNode.style.display='none'"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="about-split reveal">
+            <div class="about-col-label">Our approach</div>
+            <div class="about-col-body">
+              <h2>Three connected layers.</h2>
+              <div class="pillars-list">
+                <div class="pillar-row">
+                  <strong class="num">01</strong>
+                  <div>
+                    <h3>Eligibility intelligence</h3>
+                    <p>Compare every rule directly against your profile—no fake percentage scores.</p>
+                  </div>
+                </div>
+                <div class="pillar-row">
+                  <strong class="num">02</strong>
+                  <div>
+                    <h3>Gap visibility</h3>
+                    <p>Spot unmet rules, missing profile fields, and certificates to confirm.</p>
+                  </div>
+                </div>
+                <div class="pillar-row">
+                  <strong class="num">03</strong>
+                  <div>
+                    <h3>Application readiness</h3>
+                    <p>Track required documents, renewals, and DBT checks before applying.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-split reveal">
+            <div class="about-col-label">Privacy &amp; honesty</div>
+            <div class="about-col-body">
+              <h2>Local-first prototype.</h2>
+              <p>
+                Data stays in your browser's LocalStorage. Never enter Aadhaar, bank numbers, or OTPs. Always confirm final rules on official portals.
+              </p>
+              <div class="about-dataset-meta" id="about-dataset-meta">
+                <span>Loading sample dataset…</span>
+              </div>
+              <div class="about-actions">
+                <a href="profile.html" class="btn btn-primary">Set Up Profile</a>
+                <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="brand-link"><img src="../assets/logos/scholarly-mark.svg" alt="Scholarly logo" /><span>Scholarly</span></a>
+            <p>Scholarship discovery, transparent eligibility checks, and application readiness.</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="explore.html">Explore</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="readiness.html">Readiness</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Scholarly. Sample academic prototype.</span>
+          <span>Browser LocalStorage only.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+<!-- . -->

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compare Scholarships — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/compare.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/compare.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Compare</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="matches.html" class="btn btn-secondary btn-sm">Browse Matches</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Scholarship Comparison</h1>
+              <p>Compare up to three scholarships side by side across award, eligibility, income ceiling, and renewal.</p>
+            </div>
+            <div class="compare-add-bar">
+              <select id="compare-add-select" class="select" aria-label="Add scholarship to comparison"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="compare-add-btn">Add</button>
+            </div>
+          </div>
+
+          <section class="surface compare-table-wrap" id="compare-table-wrap">
+            <div class="compare-scroll">
+              <table class="compare-table" id="compare-table"></table>
+            </div>
+          </section>
+
+          <div class="empty-state" id="compare-empty" hidden>
+            <h3>No scholarships selected for comparison.</h3>
+            <p>Choose a scholarship from the selector above or click Compare inside Matching Results.</p>
+            <a href="matches.html" class="btn btn-primary btn-sm">Go to Matches</a>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

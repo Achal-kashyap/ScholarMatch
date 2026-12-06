@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Scholarly — Deadline Calendar Styles (deadlines.css)
+   ========================================================================== */
+
+.dl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.cal-head h2 {
+  font-size: 1.125rem;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding-top: 10px;
+}
+
+.cal-cell {
+  min-height: 44px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+.cal-cell.is-empty {
+  pointer-events: none;
+}
+
+.cal-cell.is-today {
+  border-color: var(--text-primary);
+  font-weight: 700;
+}
+
+.cal-cell.has-deadline {
+  background-color: var(--mint-primary);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cal-cell.has-deadline.is-urgent {
+  background-color: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: #EED9B0;
+}
+
+.cal-cell.has-deadline.is-expired {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+}
+
+.cal-cell.is-selected {
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+
+.cal-selected {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.cal-sel-title {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.cal-event-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.85625rem;
+}
+
+.cal-event-link:hover strong {
+  color: var(--success-text);
+}
+
+.cal-event-link strong {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cal-event-link span {
+  font-size: 0.78125rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rem-card h3 {
+  font-size: 1.025rem;
+}
+
+.rem-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.rem-field {
+  margin-bottom: 16px;
+}
+
+.rem-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rem-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.84375rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.rem-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--success);
+  flex-shrink: 0;
+}
+
+.rem-save {
+  width: 100%;
+}
+
+.dl-section {
+  margin-bottom: 20px;
+}
+
+.dl-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dl-sec-head h2 {
+  font-size: 1.0625rem;
+}
+
+.dl-sec-cnt {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.dl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 140px 140px auto;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+
+.dl-row-title {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+}
+
+.dl-row-title:hover {
+  color: var(--success-text);
+}
+
+.dl-row-sub {
+  font-size: 0.78125rem;
+  color: var(--text-muted);
+}
+
+.dl-date {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dl-days {
+  font-family: var(--font-ui);
+  font-size: 0.84375rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .dl-grid {
+    grid-template-columns: 1fr;
+  }
+  .dl-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .dl-row > div:first-child,
+  .dl-row > a:last-child {
+    grid-column: span 2;
+  }
+}

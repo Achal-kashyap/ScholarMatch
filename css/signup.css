@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Scholarly — Sign Up Page Styles (signup.css)
+   ========================================================================== */
+
+.signup-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.signup-visual {
+  margin: 16px 0 16px 16px;
+  border-radius: 28px;
+  background:
+    linear-gradient(155deg, rgba(215, 245, 228, 0.92) 0%, rgba(185, 242, 232, 0.72) 100%),
+    url('/src/assets/images/readiness_study_backdrop_1796364346496.jpg') right center/cover no-repeat;
+  border: 1px solid rgba(21, 26, 24, 0.06);
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.signup-copy {
+  max-width: 400px;
+}
+
+.signup-copy h1 {
+  font-size: clamp(1.9rem, 3vw, 2.55rem);
+  line-height: 1.14;
+}
+
+.signup-copy p {
+  margin-top: 14px;
+  color: #303C36;
+  font-size: 0.95rem;
+}
+
+.signup-step-list {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(21, 26, 24, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1F2B25;
+}
+
+.signup-step-list span {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--success-text);
+  margin-right: 10px;
+}
+
+.signup-foot a {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.signup-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.signup-mobile-brand {
+  display: none;
+  margin-bottom: 24px;
+}
+
+.signup-card h2 {
+  font-size: 1.75rem;
+}
+
+.signup-sub {
+  margin-top: 6px;
+  margin-bottom: 24px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.signup-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pw-box {
+  position: relative;
+}
+
+.pw-box .input {
+  padding-right: 68px;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  font-family: var(--font-ui);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: 6px;
+}
+
+.pw-toggle:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-soft);
+}
+
+.signup-submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.signup-switch {
+  margin-top: 22px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.signup-switch a {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.signup-honesty {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .signup-layout {
+    grid-template-columns: 1fr;
+  }
+  .signup-visual {
+    display: none;
+  }
+  .signup-mobile-brand {
+    display: block;
+  }
+}

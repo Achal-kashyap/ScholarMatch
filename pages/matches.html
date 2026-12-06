@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matching Results — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/matches.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/matches.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Matching Results</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="compare.html" class="btn btn-secondary btn-sm" id="topbar-compare-link">Compare (<span class="num" id="topbar-compare-cnt">0</span>)</a>
+            <a href="profile.html" class="btn btn-primary btn-sm">Edit Profile</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Matching Results</h1>
+              <p id="matches-profile-line">Matched against your profile rules.</p>
+            </div>
+          </div>
+
+          <!-- Compact Status Summary Strip -->
+          <section class="match-stats">
+            <div class="surface ms-item">
+              <span>Potential Match</span>
+              <strong class="num status-match" id="ms-match">0</strong>
+            </div>
+            <div class="surface ms-item">
+              <span>Needs Verification</span>
+              <strong class="num status-verify" id="ms-verify">0</strong>
+            </div>
+            <div class="surface ms-item">
+              <span>Not Eligible</span>
+              <strong class="num status-ineligible" id="ms-fail">0</strong>
+            </div>
+          </section>
+
+          <!-- Toolbar: Segmented Filter + Search + Sort -->
+          <section class="matches-toolbar">
+            <div class="segmented" role="tablist" aria-label="Eligibility filter">
+              <button type="button" class="active" data-status="all">All</button>
+              <button type="button" data-status="match">Potential Match</button>
+              <button type="button" data-status="verify">Needs Verification</button>
+              <button type="button" data-status="ineligible">Not Eligible</button>
+            </div>
+
+            <div class="matches-controls">
+              <input type="search" id="mt-search" class="input" placeholder="Filter by title…" />
+              <select id="mt-sort" class="select" aria-label="Sort results">
+                <option value="status">Sort: Eligibility status</option>
+                <option value="deadline">Sort: Nearest deadline</option>
+                <option value="amount">Sort: Highest award</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="sch-grid" id="matches-grid" aria-live="polite"></section>
+
+          <div class="empty-state" id="matches-empty" hidden>
+            <h3>No results in this category.</h3>
+            <p>Switch filter tabs or update your student profile to check additional schemes.</p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

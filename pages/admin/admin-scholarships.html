@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Scholarships — ScholarMatch Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/common.css" />
+    <link rel="stylesheet" href="../../css/admin-scholarships.css" />
+    <script>var ROOT = "../../";</script>
+    <script src="../../js/auth.js"></script>
+    <script>requireRole("admin");</script>
+    <script src="../../data/scholarships.js" defer></script>
+    <script src="../../data/documents.js" defer></script>
+    <script src="../../js/common.js" defer></script>
+    <script src="../../js/notify.js" defer></script>
+    <script src="../../js/admin-scholarships.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <header class="site-header is-sticky">
+      <div class="container nav-bar"></div>
+    </header>
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"></div>
+
+    <main class="admin-main">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-kicker">Admin Console</span>
+            <h1>Manage Scholarships</h1>
+            <p>Add, edit, or archive scholarships stored in this browser. Student pages read the joined list.</p>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-open-add">Add Scholarship</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-scholarships">Reset demo data</button>
+          </div>
+        </div>
+
+        <section class="surface pad-md admin-form-card" id="sch-form-card" hidden>
+          <div class="admin-form-head">
+            <h2 id="sch-form-title">Add scholarship</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-form">Cancel</button>
+          </div>
+
+          <form id="admin-sch-form" novalidate>
+            <input type="hidden" id="sch-edit-id" value="" />
+            <div class="admin-form-grid">
+              <div class="field span-2">
+                <label for="sch-name">Scholarship name</label>
+                <input type="text" id="sch-name" class="input" placeholder="e.g. Gujarat Merit Engineering Grant" />
+                <span class="field-error" id="err-sch-name"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-provider">Provider</label>
+                <input type="text" id="sch-provider" class="input" placeholder="e.g. State Higher Education Portal" />
+                <span class="field-error" id="err-sch-provider"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-type">Type</label>
+                <select id="sch-type" class="select">
+                  <option value="">Select type</option>
+                  <option value="Government">Government</option>
+                  <option value="Private">Private</option>
+                  <option value="Institutional">Institutional</option>
+                  <option value="NGO">NGO</option>
+                </select>
+                <span class="field-error" id="err-sch-type"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-amount">Amount (INR)</label>
+                <input type="number" id="sch-amount" class="input num" min="1" placeholder="50000" />
+                <span class="field-error" id="err-sch-amount"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-deadline">Deadline (must be in the future)</label>
+                <input type="date" id="sch-deadline" class="input" />
+                <span class="field-error" id="err-sch-deadline"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-min-marks">Minimum marks (%)</label>
+                <input type="number" id="sch-min-marks" class="input num" min="1" max="100" placeholder="75" />
+                <span class="field-error" id="err-sch-min-marks"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-max-income">Maximum annual income (INR)</label>
+                <input type="number" id="sch-max-income" class="input num" min="1" placeholder="600000" />
+                <span class="field-error" id="err-sch-max-income"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-courses">Courses (comma-separated)</label>
+                <input type="text" id="sch-courses" class="input" placeholder="B.Tech, B.E., B.Sc" />
+                <span class="field-error" id="err-sch-courses"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-categories">Categories (comma-separated)</label>
+                <input type="text" id="sch-categories" class="input" placeholder="All or OBC, SC, ST" />
+                <span class="field-error" id="err-sch-categories"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-states">States (comma-separated)</label>
+                <input type="text" id="sch-states" class="input" placeholder="All or Gujarat, Maharashtra" />
+                <span class="field-error" id="err-sch-states"></span>
+              </div>
+
+              <div class="field">
+                <label for="sch-verified">Last verified date</label>
+                <input type="date" id="sch-verified" class="input" />
+                <span class="field-error" id="err-sch-verified"></span>
+              </div>
+
+              <div class="field span-2">
+                <label for="sch-documents">Documents (comma-separated)</label>
+                <input type="text" id="sch-documents" class="input" placeholder="doc-10th-marksheet, doc-12th-marksheet, doc-income-cert, doc-bank-passbook" />
+                <span class="field-error" id="err-sch-documents"></span>
+              </div>
+
+              <div class="field span-2">
+                <label for="sch-bank-note">Bank / DBT note</label>
+                <input type="text" id="sch-bank-note" class="input" placeholder="e.g. Requires active student bank account with Aadhaar DBT seeding." />
+                <span class="field-error" id="err-sch-bank-note"></span>
+              </div>
+
+              <div class="field span-2">
+                <label for="sch-url">Official URL (must start with https://)</label>
+                <input type="url" id="sch-url" class="input" placeholder="https://scholarships.gov.in" />
+                <span class="field-error" id="err-sch-url"></span>
+              </div>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-form-bottom">Cancel</button>
+              <button type="submit" class="btn btn-primary btn-sm" id="btn-save-scholarship">Save Scholarship</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="surface admin-toolbar" aria-label="Filter scholarships">
+          <input type="search" id="adm-search" class="input" placeholder="Search by name or provider..." />
+          <select id="adm-type-filter" class="select" aria-label="Filter by type">
+            <option value="all">All types</option>
+            <option value="Government">Government</option>
+            <option value="Private">Private</option>
+            <option value="Institutional">Institutional</option>
+            <option value="NGO">NGO</option>
+          </select>
+          <span class="adm-count num" id="adm-sch-count">0 items</span>
+        </section>
+
+        <section class="surface admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Scholarship</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Deadline</th>
+                <th>Last Verified</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-sch-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="adm-sch-empty" hidden>
+            <h3>No scholarships match this search.</h3>
+            <p>Clear your search or filter to view all scholarships.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Scholarly — Scholarship Readiness Center Styles (readiness.css)
+   ========================================================================== */
+
+.rd-select-wrap {
+  min-width: 280px;
+  max-width: 380px;
+}
+
+.rd-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 24px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 16px 38px -12px rgba(21, 26, 24, 0.11),
+    0 3px 10px -2px rgba(21, 26, 24, 0.04);
+}
+
+.rd-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rd-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(247, 252, 249, 0.92) 52%,
+    rgba(215, 245, 228, 0.62) 100%
+  );
+}
+
+.rd-ring-block {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.rd-ring-svg-wrap {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  flex-shrink: 0;
+}
+
+.rd-ring-svg-wrap circle {
+  transition: stroke-dashoffset 480ms var(--ease-out), stroke 220ms var(--ease-out);
+}
+
+.rd-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rd-ring-center strong {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.rd-ring-center span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.rd-hero-info h2 {
+  font-size: 1.3125rem;
+  margin-top: 6px;
+}
+
+.rd-status-line {
+  margin-top: 10px;
+}
+
+.rd-steps-caption {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.rd-mini-bars {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 32px;
+  border-left: 1px solid rgba(21, 26, 24, 0.08);
+}
+
+.rd-mb-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rd-mb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.825rem;
+}
+
+.rd-mb-top span {
+  color: var(--text-secondary);
+}
+
+.rd-mb-top strong {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Main Pillar Grid */
+.rd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.rd-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.pillar-card:hover {
+  border-color: var(--mint-soft);
+  box-shadow: 0 14px 34px -10px rgba(21, 26, 24, 0.11), 0 3px 8px rgba(21, 26, 24, 0.04);
+}
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pillar-head > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.pillar-num {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--success-text);
+}
+
+.pillar-head h3 {
+  font-size: 1.03125rem;
+}
+
+.pillar-desc {
+  font-size: 0.85625rem;
+  color: var(--text-secondary);
+}
+
+.pillar-checks {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--success);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.check-row-text strong {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.check-row-text span {
+  font-size: 0.78125rem;
+  color: var(--text-muted);
+}
+
+.check-row.is-checked .check-row-text strong {
+  color: var(--success-text);
+}
+
+.pillar-privacy {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.rd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 88px;
+}
+
+.rd-side h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.next-steps-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.next-steps-list li {
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.84375rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.next-steps-list li.is-all-done {
+  color: var(--success-text);
+  font-weight: 500;
+}
+
+@media (max-width: 980px) {
+  .rd-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .rd-mini-bars {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+  .rd-grid {
+    grid-template-columns: 1fr;
+  }
+  .rd-side {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .rd-select-wrap {
+    width: 100%;
+    max-width: none;
+  }
+  .rd-ring-block {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+}

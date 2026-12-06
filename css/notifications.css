@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Scholarly — Notifications Styles (notifications.css)
+   ========================================================================== */
+
+.notif-summary {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.notif-toolbar {
+  margin-bottom: 18px;
+}
+
+.notif-list {
+  overflow: hidden;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 140ms var(--ease-out);
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-item.is-unread {
+  background-color: var(--mint-wash);
+}
+
+.notif-body {
+  min-width: 0;
+}
+
+.notif-meta {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.notif-item.is-unread .notif-meta strong {
+  color: var(--success-text);
+}
+
+.notif-title {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.notif-msg {
+  font-size: 0.85625rem;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+.notif-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .notif-item {
+    flex-direction: column;
+    padding: 18px;
+  }
+}

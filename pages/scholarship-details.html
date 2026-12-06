@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scholarship Details — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/scholarship-details.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/scholarship-details.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="explore.html">Explore</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current" id="sd-crumb">Details</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="btn btn-secondary btn-sm" id="sd-compare-btn">Compare</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="sd-save-btn">Save</button>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="sd-layout">
+            <!-- Left Main Column -->
+            <div class="sd-main">
+              <section class="surface pad-lg sd-hero">
+                <div class="meta-line" id="sd-meta"></div>
+                <h1 id="sd-title">Loading scholarship…</h1>
+                <p id="sd-summary" class="sd-summary"></p>
+
+                <div class="sd-key-facts">
+                  <div>
+                    <span class="kf-label">Award amount</span>
+                    <strong class="kf-val num" id="sd-amount">—</strong>
+                  </div>
+                  <div>
+                    <span class="kf-label">Application deadline</span>
+                    <strong class="kf-val num" id="sd-deadline">—</strong>
+                  </div>
+                  <div>
+                    <span class="kf-label">Eligibility status</span>
+                    <div id="sd-status-wrap"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="surface pad-lg">
+                <div class="sd-block-head">
+                  <h2>Eligibility requirements</h2>
+                  <a href="why-you-match.html" id="sd-why-link" class="sd-inline-link">Full condition breakdown →</a>
+                </div>
+                <div class="sd-rules-list" id="sd-rules-list"></div>
+              </section>
+
+              <section class="surface pad-lg">
+                <div class="sd-block-head">
+                  <h2>Required documents</h2>
+                  <a href="readiness.html" id="sd-docs-link" class="sd-inline-link">Open readiness center →</a>
+                </div>
+                <ul class="sd-docs-list" id="sd-docs-list"></ul>
+              </section>
+
+              <section class="surface pad-lg">
+                <h2>Renewal &amp; continuation</h2>
+                <p id="sd-renewal" class="sd-renewal-text"></p>
+              </section>
+            </div>
+
+            <!-- Right Action Rail -->
+            <aside class="sd-rail">
+              <div class="surface pad-md sd-action-box">
+                <h3>Ready to proceed?</h3>
+                <p class="sd-rail-sub">Applications are submitted on the official scholarship portal.</p>
+
+                <a href="#" id="sd-apply-link" target="_blank" rel="noopener noreferrer" class="btn btn-primary sd-full-btn">Apply on Official Portal</a>
+                <button type="button" class="btn btn-secondary sd-full-btn" id="sd-track-btn">Track Application</button>
+
+                <div class="sd-rail-divider"></div>
+
+                <div class="sd-readiness-mini">
+                  <div class="sd-rm-top">
+                    <span>Your readiness</span>
+                    <strong class="num" id="sd-ready-pct">0%</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="sd-ready-bar" style="width: 0%"></div>
+                  </div>
+                  <a href="readiness.html" id="sd-readiness-link" class="sd-inline-link">Check readiness gaps →</a>
+                </div>
+
+                <div class="sd-rail-divider"></div>
+
+                <dl class="sd-source-meta">
+                  <div>
+                    <dt>Official source</dt>
+                    <dd><a href="#" id="sd-source-url" target="_blank" rel="noopener noreferrer">—</a></dd>
+                  </div>
+                  <div>
+                    <dt>Last verified</dt>
+                    <dd class="num" id="sd-verified">—</dd>
+                  </div>
+                  <div>
+                    <dt>Record type</dt>
+                    <dd>Sample demonstration data</dd>
+                  </div>
+                </dl>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

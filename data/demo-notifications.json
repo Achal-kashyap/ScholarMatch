@@ -1,0 +1,49 @@
+{
+  "notifications": [
+    {
+      "id": "notif-1",
+      "type": "deadline",
+      "title": "Upcoming deadline: Northstar Undergraduate Lab Stipend",
+      "message": "Submission closes on 19 Dec 2026. Check your statement of purpose and bonafide certificate before applying.",
+      "date": "2026-12-03",
+      "scholarshipId": "sch-northstar-research-stipend",
+      "read": false
+    },
+    {
+      "id": "notif-2",
+      "type": "match",
+      "title": "New potential match: National Merit STEM Grant",
+      "message": "Your B.Tech profile and academic marks align with the core sample criteria. Confirm income certificate renewal.",
+      "date": "2026-12-02",
+      "scholarshipId": "sch-national-merit-stem",
+      "read": false
+    },
+    {
+      "id": "notif-3",
+      "type": "readiness",
+      "title": "Readiness reminder: Bank DBT confirmation",
+      "message": "Two of your saved government schemes require checking Aadhaar-bank seeding with your bank or official NPCI mapper.",
+      "date": "2026-12-01",
+      "scholarshipId": "sch-state-post-matric-mh",
+      "read": false
+    },
+    {
+      "id": "notif-4",
+      "type": "update",
+      "title": "Saved scholarship verified: Horizon Foundation Award",
+      "message": "Sample dataset record verified on 30 Nov 2026. Deadline remains 12 Feb 2027.",
+      "date": "2026-11-30",
+      "scholarshipId": "sch-verve-tech-fellows",
+      "read": true
+    },
+    {
+      "id": "notif-5",
+      "type": "deadline",
+      "title": "Autumn hostel cycle closed",
+      "message": "Alumni Hostel Support Cycle closed on 10 Nov 2026 and has moved to your expired opportunities list.",
+      "date": "2026-11-12",
+      "scholarshipId": "sch-alumni-autumn-cycle",
+      "read": true
+    }
+  ]
+}

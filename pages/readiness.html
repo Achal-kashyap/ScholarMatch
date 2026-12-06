@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scholarship Readiness Center — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/readiness.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/readiness.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Readiness Center</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="why-you-match.html" id="rd-why-top" class="btn btn-primary btn-sm">Check Eligibility</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Readiness Center</h1>
+              <p>Confirm documents and rules before applying.</p>
+            </div>
+            <div class="rd-select-wrap">
+              <select id="rd-selector" class="select" aria-label="Select scholarship"></select>
+            </div>
+          </div>
+
+          <!-- Top Overall Readiness Overview -->
+          <section class="surface pad-lg rd-hero">
+            <img
+              src="/src/assets/images/readiness_folder_docs_1796365051399.jpg"
+              alt=""
+              aria-hidden="true"
+              class="rd-hero-photo"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'"
+            />
+            <div class="rd-hero-scrim" aria-hidden="true"></div>
+            <div class="rd-ring-block">
+              <div class="rd-ring-svg-wrap">
+                <svg viewBox="0 0 144 144" width="144" height="144" aria-hidden="true">
+                  <circle cx="72" cy="72" r="58" fill="none" stroke="#E4EBE6" stroke-width="10" />
+                  <circle id="rd-ring-arc" cx="72" cy="72" r="58" fill="none" stroke="#299C68" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="364.42" transform="rotate(-90 72 72)" />
+                </svg>
+                <div class="rd-ring-center">
+                  <strong class="num" id="rd-pct">0%</strong>
+                  <span>prepared</span>
+                </div>
+              </div>
+              <div class="rd-hero-info">
+                <span class="meta-line" id="rd-scheme-meta"></span>
+                <h2 id="rd-scheme-title">—</h2>
+                <div class="rd-status-line" id="rd-overall-status"></div>
+                <p class="rd-steps-caption num" id="rd-steps-caption">0 / 0 checks</p>
+              </div>
+            </div>
+
+            <div class="rd-mini-bars">
+              <div class="rd-mb-row">
+                <div class="rd-mb-top">
+                  <span>Documents ready</span>
+                  <strong class="num" id="rd-bar-docs-lbl">0 / 0</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="rd-bar-docs"></div></div>
+              </div>
+              <div class="rd-mb-row">
+                <div class="rd-mb-top">
+                  <span>Income certificate</span>
+                  <strong id="rd-bar-inc-lbl">—</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="rd-bar-inc"></div></div>
+              </div>
+              <div class="rd-mb-row">
+                <div class="rd-mb-top">
+                  <span>Bank &amp; DBT steps</span>
+                  <strong class="num" id="rd-bar-bank-lbl">0 / 0</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="rd-bar-bank"></div></div>
+              </div>
+              <div class="rd-mb-row">
+                <div class="rd-mb-top">
+                  <span>Identity &amp; verification</span>
+                  <strong class="num" id="rd-bar-id-lbl">0 / 0</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="rd-bar-id"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Split: 4 Readiness Pillars + Actionable Next Steps -->
+          <div class="rd-grid">
+            <div class="rd-pillars">
+              <!-- 1. Document Readiness -->
+              <section class="surface pad-md pillar-card">
+                <div class="pillar-head">
+                  <div>
+                    <span class="pillar-num num">01</span>
+                    <h3>Documents</h3>
+                  </div>
+                  <span id="p-docs-status"></span>
+                </div>
+                <div class="pillar-checks" id="p-docs-checks"></div>
+              </section>
+
+              <!-- 2. Income Certificate Readiness -->
+              <section class="surface pad-md pillar-card">
+                <div class="pillar-head">
+                  <div>
+                    <span class="pillar-num num">02</span>
+                    <h3>Income certificate</h3>
+                  </div>
+                  <span id="p-inc-status"></span>
+                </div>
+                <div class="pillar-checks" id="p-inc-checks"></div>
+              </section>
+
+              <!-- 3. Bank Account & DBT Readiness -->
+              <section class="surface pad-md pillar-card">
+                <div class="pillar-head">
+                  <div>
+                    <span class="pillar-num num">03</span>
+                    <h3>Bank &amp; DBT</h3>
+                  </div>
+                  <span id="p-bank-status"></span>
+                </div>
+                <div class="pillar-checks" id="p-bank-checks"></div>
+              </section>
+
+              <!-- 4. Identity & Verification Readiness -->
+              <section class="surface pad-md pillar-card">
+                <div class="pillar-head">
+                  <div>
+                    <span class="pillar-num num">04</span>
+                    <h3>Identity match</h3>
+                  </div>
+                  <span id="p-id-status"></span>
+                </div>
+                <div class="pillar-checks" id="p-id-checks"></div>
+              </section>
+            </div>
+
+            <!-- Right Rail: Next Steps & Disclaimer -->
+            <aside class="rd-side">
+              <div class="surface pad-md">
+                <h3>Next steps</h3>
+                <ul class="next-steps-list" id="rd-next-steps"></ul>
+              </div>
+
+              <div class="notice-bar">
+                <span>Checkboxes only (no ID or bank numbers). Readiness tracks preparation and does not guarantee approval.</span>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

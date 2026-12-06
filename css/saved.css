@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Scholarly — Saved Scholarships Styles (saved.css)
+   ========================================================================== */
+
+.saved-count {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.saved-row {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(228, 235, 230, 0.94);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 150px 150px auto;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.94) inset, 0 10px 26px -8px rgba(21, 26, 24, 0.08), 0 2px 6px rgba(21, 26, 24, 0.035);
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.saved-row:hover {
+  border-color: var(--mint-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -12px rgba(21, 26, 24, 0.12), 0 4px 12px -4px rgba(41, 156, 104, 0.08);
+}
+
+.saved-title {
+  font-family: var(--font-display);
+  font-size: 1.03125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 4px 0 8px;
+  display: block;
+}
+
+.saved-title:hover {
+  color: var(--success-text);
+}
+
+.saved-col-lbl {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.saved-col-val {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.saved-col-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.saved-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .saved-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .saved-main {
+    grid-column: span 2;
+  }
+  .saved-actions {
+    grid-column: span 2;
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
+  </head>
+  <body class="workspace-body dashboard-page">
+    <div class="dash-bg-dots" aria-hidden="true"></div>
+    <div class="dash-bg-orb dash-bg-orb-1" aria-hidden="true"></div>
+    <div class="dash-bg-orb dash-bg-orb-2" aria-hidden="true"></div>
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Dashboard</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="../index.html" class="topbar-home-btn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+              <span>Home</span>
+            </a>
+            <a href="profile.html" class="btn btn-secondary btn-sm">Edit Profile</a>
+            <a href="matches.html" class="btn btn-primary btn-sm">Matches</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <!-- Welcome Editorial Banner -->
+          <section class="dash-hero-banner" aria-label="Welcome">
+            <img
+              src="/src/assets/images/dashboard_welcome_study_1796365049631.jpg"
+              alt=""
+              aria-hidden="true"
+              class="dash-hero-photo"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'"
+            />
+            <div class="dash-hero-scrim" aria-hidden="true"></div>
+            <div class="dash-hero-inner">
+              <div>
+                <h1 id="dash-greeting">Welcome back.</h1>
+                <p id="dash-subtitle">Student overview</p>
+              </div>
+              <div class="dash-quick-links">
+                <a href="readiness.html" class="quick-link">Readiness →</a>
+                <a href="applications.html" class="quick-link">Applications →</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4 Compact KPI Metrics -->
+          <section class="kpi-strip" aria-label="Summary metrics">
+            <a href="profile.html" class="surface kpi-card">
+              <span class="kpi-label">Profile completion</span>
+              <strong class="kpi-value num" id="kpi-profile">—</strong>
+              <div class="progress-track kpi-bar-track">
+                <div class="progress-fill" id="kpi-profile-bar" style="width: 0%"></div>
+              </div>
+            </a>
+
+            <a href="matches.html" class="surface kpi-card">
+              <span class="kpi-label">Potential matches</span>
+              <strong class="kpi-value num" id="kpi-matches">—</strong>
+              <span class="kpi-sub num" id="kpi-matches-sub">Calculating…</span>
+            </a>
+
+            <a href="deadlines.html" class="surface kpi-card">
+              <span class="kpi-label">Upcoming deadlines</span>
+              <strong class="kpi-value num" id="kpi-deadlines">—</strong>
+              <span class="kpi-sub num" id="kpi-deadlines-sub">Next closing date</span>
+            </a>
+
+            <a href="readiness.html" class="surface kpi-card">
+              <span class="kpi-label">Average readiness</span>
+              <strong class="kpi-value num" id="kpi-readiness">—</strong>
+              <span class="kpi-sub" id="kpi-readiness-sub">Across saved scholarships</span>
+            </a>
+          </section>
+
+          <!-- Compact 2x2 Analytics Charts Grid (Pure SVG + CSS + JSON/LocalStorage) -->
+          <section class="charts-grid" aria-label="Scholarship analytics">
+            <!-- A. Scholarship Distribution — Pie Chart -->
+            <article class="surface chart-card">
+              <div class="chart-head">
+                <div>
+                  <h2>Scholarship distribution</h2>
+                  <p>By category</p>
+                </div>
+                <span class="chart-total num" id="chart-dist-total">0 total</span>
+              </div>
+              <div class="chart-split">
+                <div class="svg-wrap" id="chart-pie-wrap">
+                  <svg id="chart-pie-svg" viewBox="0 0 180 180" width="164" height="164" role="img" aria-label="Scholarship distribution pie chart"></svg>
+                </div>
+                <ul class="chart-legend" id="chart-pie-legend"></ul>
+              </div>
+            </article>
+
+            <!-- B. Application Status — Donut Chart -->
+            <article class="surface chart-card">
+              <div class="chart-head">
+                <div>
+                  <h2>Application status</h2>
+                  <p>Tracked locally</p>
+                </div>
+                <a href="applications.html" class="chart-action">Update</a>
+              </div>
+              <div class="chart-split">
+                <div class="svg-wrap donut-wrap">
+                  <svg id="chart-donut-svg" viewBox="0 0 180 180" width="164" height="164" role="img" aria-label="Application status donut chart"></svg>
+                  <div class="donut-center">
+                    <strong class="num" id="donut-center-num">0</strong>
+                    <span>tracked</span>
+                  </div>
+                </div>
+                <ul class="chart-legend" id="chart-donut-legend"></ul>
+              </div>
+            </article>
+
+            <!-- C. Eligibility Overview — Bar Chart -->
+            <article class="surface chart-card">
+              <div class="chart-head">
+                <div>
+                  <h2>Eligibility overview</h2>
+                  <p>By your profile</p>
+                </div>
+                <a href="matches.html" class="chart-action">Inspect</a>
+              </div>
+              <div class="bar-chart-area" id="chart-bar-wrap">
+                <svg id="chart-bar-svg" viewBox="0 0 420 186" width="100%" height="186" role="img" aria-label="Eligibility overview bar chart"></svg>
+              </div>
+            </article>
+
+            <!-- D. Application Progress — Progress Chart -->
+            <article class="surface chart-card">
+              <div class="chart-head">
+                <div>
+                  <h2>Preparation progress</h2>
+                  <p>Saved schemes</p>
+                </div>
+                <a href="readiness.html" class="chart-action">Readiness</a>
+              </div>
+              <div class="progress-chart-list" id="chart-progress-list"></div>
+            </article>
+          </section>
+
+          <!-- Shared Interactive Chart Tooltip -->
+          <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+
+          <!-- Lower Split: Upcoming Deadlines + Recently Added Scholarships -->
+          <section class="dash-bottom">
+            <div class="surface pad-md">
+              <div class="block-head">
+                <h2>Upcoming deadlines</h2>
+                <a href="deadlines.html" class="chart-action">Open calendar</a>
+              </div>
+              <div class="deadline-list" id="dash-deadlines-list"></div>
+            </div>
+
+            <div class="surface pad-md">
+              <div class="block-head">
+                <h2>Recently added</h2>
+                <a href="explore.html" class="chart-action">Explore all</a>
+              </div>
+              <div class="recent-list" id="dash-recent-list"></div>
+            </div>
+          </section>
+
+          <p class="dash-footnote">
+            Sample dataset · Saved locally in your browser.
+          </p>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

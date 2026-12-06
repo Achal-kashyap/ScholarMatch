@@ -1,0 +1,84 @@
+/* ==========================================================================
+   ScholarMatch — Admin Announcements Styles (admin-announcements.css)
+   ========================================================================== */
+
+.admin-main {
+  padding: 32px 0 64px;
+}
+
+.ann-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ann-layout h2 {
+  font-size: 1.25rem;
+}
+
+.ann-sub {
+  margin-top: 6px;
+  margin-bottom: 18px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+#ann-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ann-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ann-count {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ann-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ann-item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-white);
+}
+
+.ann-item-title {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ann-item-msg {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.ann-item-time {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .ann-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why You Match — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/why-you-match.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/why-you-match.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="matches.html">Matches</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Why You Match</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="profile.html" class="btn btn-secondary btn-sm">Update Profile</a>
+            <a href="readiness.html" id="wym-readiness-top" class="btn btn-primary btn-sm">Check Readiness</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Why You Match</h1>
+              <p>Rule-by-rule comparison against your profile.</p>
+            </div>
+            <div class="wym-select-wrap">
+              <label for="wym-selector" class="sr-only">Select scholarship</label>
+              <select id="wym-selector" class="select"></select>
+            </div>
+          </div>
+
+          <!-- Summary Header Card -->
+          <section class="surface pad-lg wym-summary">
+            <div class="wym-summary-left">
+              <div class="meta-line" id="wym-meta"></div>
+              <h2 id="wym-title">—</h2>
+              <div id="wym-overall-status" class="wym-status-row"></div>
+            </div>
+
+            <div class="wym-counts">
+              <div>
+                <strong class="num status-match" id="wym-cnt-met">0</strong>
+                <span>Met</span>
+              </div>
+              <div>
+                <strong class="num status-verify" id="wym-cnt-verify">0</strong>
+                <span>Verify</span>
+              </div>
+              <div>
+                <strong class="num status-ineligible" id="wym-cnt-fail">0</strong>
+                <span>Not met</span>
+              </div>
+              <div>
+                <strong class="num status-neutral" id="wym-cnt-missing">0</strong>
+                <span>Missing</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Condition Audit Table -->
+          <section class="surface wym-table-card">
+            <div class="wym-table-scroll">
+              <table class="wym-table">
+                <thead>
+                  <tr>
+                    <th>Condition</th>
+                    <th>Scheme requirement</th>
+                    <th>Your profile</th>
+                    <th>Status</th>
+                    <th>Explanation</th>
+                  </tr>
+                </thead>
+                <tbody id="wym-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="wym-foot-bar">
+            <p>
+              Sample criteria only. Confirm official eligibility on the provider portal.
+            </p>
+            <div class="wym-foot-actions">
+              <a href="scholarship-details.html" id="wym-details-link" class="btn btn-secondary btn-sm">View Full Details</a>
+              <a href="ai-assistant.html" class="btn btn-ghost btn-sm">AI Explanation (Coming Soon)</a>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

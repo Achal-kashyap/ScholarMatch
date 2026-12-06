@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications — ScholarMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/notifications.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/notifications.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Notifications</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="btn btn-secondary btn-sm" id="notif-mark-all">Mark all read</button>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Notifications</h1>
+              <p>Alerts are created in this browser. SMS and email alerts are Coming Soon.</p>
+            </div>
+            <span class="notif-summary num" id="notif-summary">0 unread</span>
+          </div>
+
+          <div class="notif-toolbar">
+            <div class="segmented" id="notif-tabs" role="tablist" aria-label="Notification filter">
+              <button type="button" class="active" data-f="all">All</button>
+              <button type="button" data-f="unread">Unread</button>
+              <button type="button" data-f="deadline">Deadlines</button>
+              <button type="button" data-f="announcement">Announcements</button>
+              <button type="button" data-f="readiness">Readiness</button>
+            </div>
+          </div>
+
+          <section class="surface notif-list" id="notif-list"></section>
+
+          <div class="empty-state" id="notif-empty" hidden>
+            <h3>You are all caught up.</h3>
+            <p>No notifications match this filter right now.</p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/how-it-works.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/how-it-works.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header is-sticky">
+      <div class="container nav-bar">
+        <a href="../index.html" class="brand-link">
+          <img src="../assets/logos/scholarly-mark.svg" alt="Scholarly logo" />
+          <span>Scholarly</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="explore.html" class="nav-link">Explore</a>
+          <a href="how-it-works.html" class="nav-link active">How It Works</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="login.html" class="nav-text-action">Login</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Join Now</a>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <div class="mobile-drawer-panel">
+        <div class="mobile-drawer-head">
+          <a href="../index.html" class="brand-link"><img src="../assets/logos/scholarly-mark.svg" alt="Scholarly logo" /><span>Scholarly</span></a>
+          <button type="button" class="btn-icon" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+        </div>
+        <nav class="mobile-nav-list">
+          <a href="../index.html">Home</a>
+          <a href="explore.html">Explore Scholarships</a>
+          <a href="how-it-works.html" class="active">How It Works</a>
+          <a href="about.html">About</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="mobile-drawer-actions">
+          <a href="login.html" class="btn btn-secondary">Login</a>
+          <a href="signup.html" class="btn btn-primary">Join Now</a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="hiw-hero">
+        <div class="container">
+          <span class="section-kicker">Student workflow</span>
+          <h1>Profile. Match. Prepare.</h1>
+          <p class="lead-text">Focus on schemes you qualify for and are ready to complete.</p>
+
+          <div class="hiw-flow-bar" role="tablist" aria-label="Jump to step">
+            <button type="button" class="flow-tab active" data-step="1">01. Profile</button>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <button type="button" class="flow-tab" data-step="2">02. Match</button>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <button type="button" class="flow-tab" data-step="3">03. Prepare</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="hiw-journey">
+            <article class="journey-row reveal" id="step-1">
+              <div class="journey-meta">
+                <span class="journey-index num">Step 01</span>
+                <h2>Enter your profile once.</h2>
+                <p>Add domicile, course, marks, college type, income, and certificate availability.</p>
+                <a href="profile.html" class="btn btn-secondary btn-sm">Open Student Profile</a>
+              </div>
+              <div class="journey-visual surface pad-md">
+                <div class="jv-row"><span>Personal</span><strong>Domicile state · Gender (optional)</strong></div>
+                <div class="jv-row"><span>Academic</span><strong>Course · Year · 10th &amp; 12th marks</strong></div>
+                <div class="jv-row"><span>Financial</span><strong>Annual income · Category · Certificates</strong></div>
+                <div class="jv-foot" id="hiw-profile-status">Saved locally in browser LocalStorage.</div>
+              </div>
+            </article>
+
+            <article class="journey-row reveal" id="step-2">
+              <div class="journey-meta">
+                <span class="journey-index num">Step 02</span>
+                <h2>Review transparent eligibility.</h2>
+                <p>See every rule evaluated as Potential Match, Needs Verification, or Not Eligible.</p>
+                <a href="why-you-match.html" class="btn btn-secondary btn-sm">Inspect Why You Match</a>
+              </div>
+              <div class="journey-visual surface pad-md">
+                <div class="jv-row">
+                  <span>Meets requirement</span>
+                  <span class="status-label status-match"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Condition satisfied</span></span>
+                </div>
+                <div class="jv-row">
+                  <span>Needs verification</span>
+                  <span class="status-label status-verify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg><span>Check certificate</span></span>
+                </div>
+                <div class="jv-row">
+                  <span>Does not meet</span>
+                  <span class="status-label status-ineligible"><svg viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg><span>Rule outside range</span></span>
+                </div>
+                <div class="jv-foot">No invented match percentages.</div>
+              </div>
+            </article>
+
+            <article class="journey-row reveal" id="step-3">
+              <div class="journey-meta">
+                <span class="journey-index num">Step 03</span>
+                <h2>Check readiness and track progress.</h2>
+                <p>Confirm required documents, bank seeding rules, and deadlines locally.</p>
+                <a href="readiness.html" class="btn btn-secondary btn-sm">Go to Readiness Center</a>
+              </div>
+              <div class="journey-visual surface pad-md">
+                <div class="jv-row"><span>Document checklist</span><strong>Scheme-specific required files</strong></div>
+                <div class="jv-row"><span>Readiness center</span><strong>Income, bank DBT &amp; name consistency</strong></div>
+                <div class="jv-row"><span>Application tracker</span><strong>Preparing → Submitted → Approved</strong></div>
+                <div class="jv-foot">No Aadhaar or bank numbers requested.</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="hiw-cta surface-mint reveal">
+            <img
+              src="/src/assets/images/dashboard_welcome_study_1796365049631.jpg"
+              alt=""
+              aria-hidden="true"
+              class="hiw-cta-photo"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'"
+            />
+            <div class="hiw-cta-scrim" aria-hidden="true"></div>
+            <h2 class="hiw-cta-title">Ready to check your scholarships?</h2>
+            <div class="hiw-cta-btns">
+              <a href="profile.html" class="btn btn-primary">Start with Profile</a>
+              <a href="matches.html" class="btn btn-secondary">View Matches</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="brand-link"><img src="../assets/logos/scholarly-mark.svg" alt="Scholarly logo" /><span>Scholarly</span></a>
+            <p>Scholarship discovery, transparent eligibility checks, and application readiness.</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="explore.html">Explore</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="readiness.html">Readiness</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Scholarly. Sample academic prototype.</span>
+          <span>Verify all rules on official portals.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

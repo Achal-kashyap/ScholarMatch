@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — ScholarMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/common.css" />
+    <link rel="stylesheet" href="../../css/admin-dashboard.css" />
+    <script>var ROOT = "../../";</script>
+    <script src="../../js/auth.js"></script>
+    <script>requireRole("admin");</script>
+    <script src="../../data/scholarships.js" defer></script>
+    <script src="../../data/documents.js" defer></script>
+    <script src="../../js/common.js" defer></script>
+    <script src="../../js/notify.js" defer></script>
+    <script src="../../js/admin-dashboard.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <header class="site-header is-sticky">
+      <div class="container nav-bar"></div>
+    </header>
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"></div>
+
+    <main class="admin-main">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-kicker">Admin Console</span>
+            <h1>Admin Dashboard</h1>
+            <p>Review scholarship verification status, closing deadlines, and announcements.</p>
+          </div>
+          <div class="admin-head-actions">
+            <a href="admin-scholarships.html" class="btn btn-primary btn-sm">Manage Scholarships</a>
+            <a href="admin-announcements.html" class="btn btn-secondary btn-sm">Publish Announcement</a>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="admin-reset-demo">Reset demo data</button>
+          </div>
+        </div>
+
+        <section class="admin-kpi-grid" aria-label="Admin metrics">
+          <a href="admin-scholarships.html" class="surface admin-kpi-card">
+            <span class="admin-kpi-label">Active scholarships</span>
+            <strong class="admin-kpi-val num" id="adm-kpi-total">0</strong>
+            <span class="admin-kpi-sub" id="adm-kpi-archived">0 archived</span>
+          </a>
+
+          <a href="admin-scholarships.html" class="surface admin-kpi-card">
+            <span class="admin-kpi-label">Closing soon (14 days)</span>
+            <strong class="admin-kpi-val num status-verify" id="adm-kpi-closing">0</strong>
+            <span class="admin-kpi-sub">Check deadlines and links</span>
+          </a>
+
+          <a href="admin-scholarships.html" class="surface admin-kpi-card">
+            <span class="admin-kpi-label">Expired deadlines</span>
+            <strong class="admin-kpi-val num status-ineligible" id="adm-kpi-expired">0</strong>
+            <span class="admin-kpi-sub">Archive or renew dates</span>
+          </a>
+
+          <a href="admin-announcements.html" class="surface admin-kpi-card">
+            <span class="admin-kpi-label">Announcements sent</span>
+            <strong class="admin-kpi-val num status-match" id="adm-kpi-announcements">0</strong>
+            <span class="admin-kpi-sub">Visible in student bell</span>
+          </a>
+        </section>
+
+        <section class="surface pad-md admin-attention-box" aria-labelledby="attention-heading">
+          <div class="attention-head">
+            <div>
+              <h2 id="attention-heading">Items needing attention</h2>
+              <p>Scholarships past deadline, closing within 14 days, or not verified in 30 days.</p>
+            </div>
+            <a href="admin-scholarships.html" class="btn btn-secondary btn-sm">Open Full List</a>
+          </div>
+
+          <div class="attention-list" id="adm-attention-list"></div>
+
+          <div class="empty-state" id="adm-attention-empty" hidden>
+            <h3>Everything looks up to date.</h3>
+            <p>All active scholarships have future deadlines and recent verification dates.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

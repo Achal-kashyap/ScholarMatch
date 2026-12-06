@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Settings — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/settings.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Settings</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="profile.html" class="btn btn-secondary btn-sm">Full Profile Form</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Settings</h1>
+              <p>Manage account details, academic defaults, notifications, and local browser storage.</p>
+            </div>
+          </div>
+
+          <div class="settings-stack">
+            <!-- Profile & Academic Quick Update -->
+            <section class="surface pad-lg settings-section">
+              <div class="ss-head">
+                <h2>Account &amp; academic details</h2>
+                <p>Quick edits sync directly with your matching results and dashboard.</p>
+              </div>
+              <form id="settings-profile-form" class="ss-grid">
+                <div class="field">
+                  <label for="st-name">Full name</label>
+                  <input type="text" id="st-name" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="st-email">Email</label>
+                  <input type="email" id="st-email" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="st-course">Course</label>
+                  <select id="st-course" class="select">
+                    <option value="B.Tech">B.Tech</option>
+                    <option value="B.E.">B.E.</option>
+                    <option value="B.Sc">B.Sc</option>
+                    <option value="BCA">BCA</option>
+                    <option value="B.Com">B.Com</option>
+                    <option value="B.A.">B.A.</option>
+                    <option value="MBBS">MBBS</option>
+                    <option value="Diploma">Diploma</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="st-year">Current year</label>
+                  <select id="st-year" class="select">
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="st-marks12">Class 12th marks (%)</label>
+                  <input type="number" id="st-marks12" class="input num" min="0" max="100" step="0.1" />
+                </div>
+                <div class="field">
+                  <label for="st-income">Annual family income (INR)</label>
+                  <input type="number" id="st-income" class="input num" min="0" step="10000" />
+                </div>
+                <div class="ss-actions span-2">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Notification Preferences -->
+            <section class="surface pad-lg settings-section">
+              <div class="ss-head">
+                <h2>Notification preferences</h2>
+                <p>Local demo preferences stored in your browser.</p>
+              </div>
+              <div class="ss-toggles">
+                <label class="ss-toggle-row">
+                  <div>
+                    <strong>Upcoming deadline alerts</strong>
+                    <span>Show reminder highlights before closing dates.</span>
+                  </div>
+                  <input type="checkbox" id="pref-deadlines" />
+                </label>
+                <label class="ss-toggle-row">
+                  <div>
+                    <strong>New matching opportunities</strong>
+                    <span>Flag newly added sample schemes that match your profile.</span>
+                  </div>
+                  <input type="checkbox" id="pref-matches" />
+                </label>
+                <label class="ss-toggle-row">
+                  <div>
+                    <strong>Readiness checklists tips</strong>
+                    <span>Show next-step hints for missing certificates or DBT checks.</span>
+                  </div>
+                  <input type="checkbox" id="pref-readiness" />
+                </label>
+              </div>
+            </section>
+
+            <!-- Privacy & Local Data -->
+            <section class="surface pad-lg settings-section">
+              <div class="ss-head">
+                <h2>Privacy &amp; session</h2>
+                <p>All student data stays in browser LocalStorage. Nothing is transmitted externally.</p>
+              </div>
+
+              <div class="ss-toggles">
+                <label class="ss-toggle-row">
+                  <div>
+                    <strong>Local-only browser storage</strong>
+                    <span>Keep profile, saved list, and checklist strictly on this device.</span>
+                  </div>
+                  <input type="checkbox" id="pref-local" checked disabled />
+                </label>
+              </div>
+
+              <div class="ss-danger-bar">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-demo">Reset Demo Data</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="btn-logout">Log Out</button>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

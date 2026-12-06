@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — ScholarMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/signup.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script src="../data/demo-users.js"></script>
+    <script>redirectIfLoggedIn();</script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/signup.js" defer></script>
+  </head>
+  <body>
+    <main class="signup-layout">
+      <aside class="signup-visual">
+        <a href="../index.html" class="brand-link">
+          <img src="../assets/logos/scholarly-mark.svg" alt="ScholarMatch logo" />
+          <span>ScholarMatch</span>
+        </a>
+        <div class="signup-copy">
+          <h1>Create your student profile once.</h1>
+          <p>Use one calm workspace to check eligibility rules, shortlist schemes, and prepare documents ahead of deadlines.</p>
+          <div class="signup-step-list">
+            <div><span class="num">01</span> Student account details (local demo)</div>
+            <div><span class="num">02</span> Complete 3-step student profile</div>
+            <div><span class="num">03</span> Explore transparent matches</div>
+          </div>
+        </div>
+        <div class="signup-foot">
+          <a href="../index.html">← Back to home</a>
+        </div>
+      </aside>
+
+      <section class="signup-form-side" aria-labelledby="signup-heading">
+        <div class="signup-card">
+          <div class="signup-mobile-brand">
+            <a href="../index.html" class="brand-link">
+              <img src="../assets/logos/scholarly-mark.svg" alt="ScholarMatch logo" />
+              <span>ScholarMatch</span>
+            </a>
+          </div>
+
+          <h2 id="signup-heading">Create student account</h2>
+          <p class="signup-sub">Student accounts only. Admins cannot sign up here.</p>
+
+          <form id="signup-form" novalidate>
+            <div class="field">
+              <label for="signup-name">Full name</label>
+              <input type="text" id="signup-name" class="input" placeholder="e.g. Ravi Patel" autocomplete="name" required />
+              <span class="field-error" id="err-signup-name"></span>
+            </div>
+
+            <div class="field">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" class="input" placeholder="you@college.edu" autocomplete="email" required />
+              <span class="field-error" id="err-signup-email"></span>
+            </div>
+
+            <div class="field">
+              <label for="signup-pw">Password</label>
+              <div class="pw-box">
+                <input type="password" id="signup-pw" class="input" placeholder="At least 6 characters" autocomplete="new-password" required />
+                <button type="button" class="pw-toggle" id="toggle-signup-pw" aria-label="Show password">Show</button>
+              </div>
+              <span class="field-error" id="err-signup-pw"></span>
+            </div>
+
+            <div class="field">
+              <label for="signup-confirm">Confirm password</label>
+              <input type="password" id="signup-confirm" class="input" placeholder="Re-enter password" autocomplete="new-password" required />
+              <span class="field-error" id="err-signup-confirm"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary signup-submit" id="signup-submit-btn">Continue to Student Profile</button>
+          </form>
+
+          <p class="signup-switch">
+            Already have an account? <a href="login.html">Log in</a>
+          </p>
+
+          <p class="signup-honesty">
+            Demo login: accounts are checked in your browser only. This is not real security. Do not enter real passwords.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

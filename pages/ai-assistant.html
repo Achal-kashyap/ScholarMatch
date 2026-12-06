@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Scholarship Advisor — ScholarMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/ai-assistant.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script>requireRole("student");</script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/ai-assistant.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">AI Advisor</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <span class="demo-mode-label" id="ai-status-badge">AI Advisor · Profile-Aware</span>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>AI Scholarship Advisor</h1>
+              <p>Ask natural-language questions about your scholarship matches, eligibility rules, deadlines, and application preparation.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="chat-clear-btn">Clear Thread</button>
+          </div>
+
+          <div class="ai-layout">
+            <!-- Chat Panel -->
+            <section class="surface chat-shell" aria-label="AI Scholarship Advisor chat">
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+              <div class="chat-suggestions" aria-label="Suggested prompts">
+                <button type="button" class="suggestion-btn" data-q="Find scholarships for my profile.">Find scholarships for my profile.</button>
+                <button type="button" class="suggestion-btn" data-q="Am I eligible for government scholarships?">Am I eligible for government scholarships?</button>
+                <button type="button" class="suggestion-btn" data-q="Explain my scholarship matches.">Explain my scholarship matches.</button>
+                <button type="button" class="suggestion-btn" data-q="What should I prepare before applying?">What should I prepare before applying?</button>
+                <button type="button" class="suggestion-btn" data-q="Explain scholarship deadlines.">Explain scholarship deadlines.</button>
+                <button type="button" class="suggestion-btn" data-q="Help me understand eligibility criteria.">Help me understand eligibility criteria.</button>
+              </div>
+
+              <form class="chat-composer" id="chat-form">
+                <label for="chat-input" class="sr-only">Ask the AI Scholarship Advisor</label>
+                <input type="text" id="chat-input" class="input" placeholder="Ask about scholarships, eligibility, deadlines, or your profile…" autocomplete="off" />
+                <button type="submit" class="btn btn-primary btn-sm" id="chat-send-btn">Send</button>
+              </form>
+            </section>
+
+            <!-- Context & Guidance Side Panel -->
+            <aside class="ai-side">
+              <div class="surface pad-md">
+                <h3>Your Advisor Context</h3>
+                <p class="ai-side-sub">Personalized using your logged-in student profile and the ScholarMatch dataset.</p>
+
+                <ul class="roadmap-list" id="ai-context-list">
+                  <li>
+                    <div>
+                      <strong>Student Profile</strong>
+                      <span id="ai-ctx-profile">Loading profile…</span>
+                    </div>
+                    <span class="rm-state" id="ai-ctx-profile-state">Active</span>
+                  </li>
+                  <li>
+                    <div>
+                      <strong>Scholarship Dataset</strong>
+                      <span id="ai-ctx-schemes">Loading schemes…</span>
+                    </div>
+                    <span class="rm-state">Synced</span>
+                  </li>
+                  <li>
+                    <div>
+                      <strong>Match Evaluation</strong>
+                      <span>Uses your course, state, marks &amp; income</span>
+                    </div>
+                    <span class="rm-state">Live</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="notice-bar">
+                <span>AI guidance is based on your profile and available dataset. Final eligibility and approval are determined by the official scholarship authority.</span>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Scholarships — Scholarly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/explore.css" />
+    <script>var ROOT = "../";</script>
+    <script src="../js/auth.js"></script>
+    <script src="../data/scholarships.js" defer></script>
+    <script src="../data/documents.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/notify.js" defer></script>
+    <script src="../js/explore.js" defer></script>
+  </head>
+  <body class="workspace-body">
+    <div class="app-shell">
+      <aside class="app-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html">Workspace</a>
+              <span aria-hidden="true">/</span>
+              <span class="breadcrumb-current">Explore Scholarships</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <a href="matches.html" class="btn btn-primary btn-sm">My Matches</a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <div class="page-header">
+            <div>
+              <h1>Explore Scholarships</h1>
+              <p>Filter by provider, course, state, or deadline.</p>
+            </div>
+            <span class="result-count num" id="explore-count">0 opportunities</span>
+          </div>
+
+          <!-- Compact Filter Toolbar -->
+          <section class="surface filter-toolbar" aria-label="Filter scholarships">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
+              <input type="search" id="ex-search" class="input" placeholder="Search by scholarship name or provider…" />
+            </div>
+
+            <div class="filter-selects">
+              <select id="ex-type" class="select" aria-label="Provider type">
+                <option value="all">All providers</option>
+                <option value="Government">Government</option>
+                <option value="Private">Private</option>
+                <option value="Institutional">Institutional</option>
+              </select>
+
+              <select id="ex-course" class="select" aria-label="Course">
+                <option value="all">All courses</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="B.E.">B.E.</option>
+                <option value="B.Sc">B.Sc</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Com">B.Com</option>
+                <option value="B.A.">B.A.</option>
+                <option value="MBBS">MBBS</option>
+                <option value="Diploma">Diploma</option>
+              </select>
+
+              <select id="ex-state" class="select" aria-label="State">
+                <option value="all">All states</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Kerala">Kerala</option>
+                <option value="National">National only</option>
+              </select>
+
+              <select id="ex-deadline" class="select" aria-label="Deadline">
+                <option value="all">Any deadline</option>
+                <option value="open">Open only</option>
+                <option value="30">Closing in 30 days</option>
+                <option value="60">Closing in 60 days</option>
+                <option value="closed">Expired / closed</option>
+              </select>
+
+              <button type="button" class="btn btn-ghost btn-sm" id="ex-reset">Reset</button>
+            </div>
+          </section>
+
+          <section class="sch-grid" id="explore-grid" aria-live="polite"></section>
+
+          <div class="empty-state" id="explore-empty" hidden>
+            <h3>No scholarships match these filters.</h3>
+            <p>Try clearing one of the dropdown filters or using a broader search term.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="ex-empty-reset">Clear Filters</button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
