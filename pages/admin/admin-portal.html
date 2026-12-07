@@ -26,6 +26,7 @@
           <button type="button" class="admin-tab" data-tab="enrollment">By Enrollment No.</button>
           <button type="button" class="admin-tab" data-tab="applications">Applications</button>
           <button type="button" class="admin-tab" data-tab="students">Students</button>
+          <button type="button" class="admin-tab" data-tab="announcements">Announcements</button>
         </nav>
         <div class="admin-user-actions">
           <span id="admin-user-name" class="admin-user-label">Admin</span>
@@ -131,6 +132,36 @@
               <tbody id="adm-students-tbody"></tbody>
             </table>
           </div>
+        </section>
+
+        <!-- Announcements Tab -->
+        <section id="tab-announcements" class="admin-section" hidden>
+          <div class="page-header">
+            <div>
+              <h1>Announcements</h1>
+              <p>Publish scholarship alerts, deadline reminders, and portal updates for students.</p>
+            </div>
+          </div>
+
+          <div class="surface pad-md" style="margin-bottom:18px;border-radius:14px;">
+            <form id="adm-ann-form" style="display:grid;gap:12px;">
+              <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;">
+                <input type="text" id="adm-ann-title" class="input" placeholder="Announcement title…" required />
+                <select id="adm-ann-cat" class="select">
+                  <option value="Deadline Alert">Deadline Alert</option>
+                  <option value="New Scheme">New Scheme</option>
+                  <option value="Verification">Verification</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
+              <textarea id="adm-ann-msg" class="input" rows="3" placeholder="Write announcement details…" required></textarea>
+              <div>
+                <button type="submit" class="btn btn-primary btn-sm">Publish Announcement</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="adm-ann-list" style="display:flex;flex-direction:column;gap:12px;"></div>
         </section>
       </div>
     </main>

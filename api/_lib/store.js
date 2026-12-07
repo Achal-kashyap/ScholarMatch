@@ -151,6 +151,16 @@ function seedInitialDb() {
           }
         ]
       }
+    ],
+    announcements: [
+      {
+        id: 'ann-1',
+        title: 'NSP Post-Matric Verification Window Open',
+        category: 'Deadline Alert',
+        message: 'Students who applied for NSP Post-Matric Scholarship should ensure their income certificate is valid for the current academic year.',
+        createdAt: now,
+        createdBy: 'ScholarMatch Admin'
+      }
     ]
   };
 }

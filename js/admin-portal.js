@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('tab-enrollment').hidden = target !== 'enrollment';
       document.getElementById('tab-applications').hidden = target !== 'applications';
       document.getElementById('tab-students').hidden = target !== 'students';
+      document.getElementById('tab-announcements').hidden = target !== 'announcements';
     });
   }
 
@@ -42,6 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.key === 'Enter') searchByEnrollment();
   });
   document.getElementById('adm-modal-close').addEventListener('click', closeModal);
+  document.getElementById('adm-ann-form').addEventListener('submit', publishAnnouncement);
 
   loadAllAdminData();
 });
@@ -55,7 +57,7 @@ function admHeaders() {
 }
 
 async function loadAllAdminData() {
-  await Promise.all([loadStats(), loadApplications(), loadStudents()]);
+  await Promise.all([loadStats(), loadApplications(), loadStudents(), loadAnnouncements()]);
 }
 
 async function loadStats() {
@@ -356,5 +358,67 @@ function searchByEnrollment() {
         this.textContent = 'Update';
       }
     });
+  }
+}
+
+async function loadAnnouncements() {
+  var res = await fetch('/api/admin?resource=announcements', { headers: admHeaders() });
+  if (!res.ok) return;
+  var data = await res.json();
+  var list = data.announcements || [];
+  var mount = document.getElementById('adm-ann-list');
+  if (!mount) return;
+
+  if (list.length === 0) {
+    mount.innerHTML = '<div class="surface pad-md"><p>No announcements published yet.</p></div>';
+    return;
+  }
+
+  mount.innerHTML = list
+    .map(function (a) {
+      return (
+        '<div class="surface pad-md" style="border-radius:14px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+            '<div>' +
+              '<span style="font-size:0.75rem;font-weight:700;color:var(--primary,#2563eb);text-transform:uppercase;">' + escapeHtml(a.category) + '</span>' +
+              '<h3 style="margin:4px 0 6px;font-size:1.02rem;">' + escapeHtml(a.title) + '</h3>' +
+            '</div>' +
+            '<button type="button" class="btn btn-secondary btn-sm adm-ann-del" data-ann-id="' + escapeHtml(a.id) + '">Delete</button>' +
+          '</div>' +
+          '<p style="margin:0 0 8px;color:var(--text-secondary);font-size:0.9rem;">' + escapeHtml(a.message) + '</p>' +
+          '<small style="color:var(--text-muted);">Published ' + fmtDate(a.createdAt) + ' by ' + escapeHtml(a.createdBy || 'Admin') + '</small>' +
+        '</div>'
+      );
+    })
+    .join('');
+
+  var delBtns = mount.querySelectorAll('.adm-ann-del');
+  for (var i = 0; i < delBtns.length; i++) {
+    delBtns[i].addEventListener('click', async function () {
+      var id = this.getAttribute('data-ann-id');
+      var r = await fetch('/api/admin?resource=announcements&id=' + encodeURIComponent(id), {
+        method: 'DELETE',
+        headers: admHeaders()
+      });
+      if (r.ok) loadAnnouncements();
+    });
+  }
+}
+
+async function publishAnnouncement(e) {
+  e.preventDefault();
+  var title = document.getElementById('adm-ann-title').value.trim();
+  var category = document.getElementById('adm-ann-cat').value;
+  var message = document.getElementById('adm-ann-msg').value.trim();
+  if (!title || !message) return;
+
+  var res = await fetch('/api/admin?resource=announcements', {
+    method: 'POST',
+    headers: admHeaders(),
+    body: JSON.stringify({ title: title, category: category, message: message })
+  });
+  if (res.ok) {
+    document.getElementById('adm-ann-form').reset();
+    loadAnnouncements();
   }
 }

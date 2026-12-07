@@ -3,17 +3,12 @@
    STRICTLY ADMIN ONLY. Returns 403 Forbidden for students.
    ========================================================================== */
 
-const { requireAdmin, readDb } = require('./_lib/store');
+const { requireAdmin, readDb, writeDb, parseBody } = require('./_lib/store');
 
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') {
-    res.setHeader('Allow', 'GET, OPTIONS');
+    res.setHeader('Allow', 'GET, POST, DELETE, OPTIONS');
     return res.status(204).end();
-  }
-
-  if (req.method !== 'GET') {
-    res.setHeader('Allow', 'GET, OPTIONS');
-    return res.status(405).json({ error: 'Method not allowed.' });
   }
 
   const admin = requireAdmin(req, res);
@@ -22,6 +17,42 @@ module.exports = async function handler(req, res) {
   const db = readDb();
   const url = new URL(req.url, 'http://localhost');
   const resource = url.searchParams.get('resource') || 'stats';
+
+  if (req.method === 'POST' && resource === 'announcements') {
+    const body = parseBody(req);
+    if (!body || !body.title || !body.message) {
+      return res.status(400).json({ error: 'Title and message are required.' });
+    }
+    if (!Array.isArray(db.announcements)) db.announcements = [];
+    const item = {
+      id: 'ann-' + Date.now(),
+      title: String(body.title).trim().slice(0, 140),
+      category: String(body.category || 'General').trim(),
+      message: String(body.message).trim().slice(0, 1000),
+      createdAt: new Date().toISOString(),
+      createdBy: admin.name || admin.email
+    };
+    db.announcements.unshift(item);
+    writeDb(db);
+    return res.status(201).json({ announcement: item });
+  }
+
+  if (req.method === 'DELETE' && resource === 'announcements') {
+    const id = url.searchParams.get('id');
+    if (!id) return res.status(400).json({ error: 'Announcement id is required.' });
+    db.announcements = (db.announcements || []).filter((a) => a.id !== id);
+    writeDb(db);
+    return res.status(200).json({ ok: true });
+  }
+
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET, POST, DELETE, OPTIONS');
+    return res.status(405).json({ error: 'Method not allowed.' });
+  }
+
+  if (resource === 'announcements') {
+    return res.status(200).json({ announcements: db.announcements || [] });
+  }
 
   if (resource === 'stats') {
     const apps = db.applications || [];
